@@ -141,7 +141,7 @@ Tidak ada backend dan tidak ada akun. Profil dan daftar kegiatan disimpan di `lo
 Butuh Node.js 20 atau lebih baru.
 
 ```bash
-git clone https://github.com/ausartal/Skemify.git
+git clone https://github.com/altovesper/Skemify.git
 cd Skemify
 npm install
 npm run dev

@@ -33,13 +33,13 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   },
-  "author": "Ausartal",
+  "author": "Alto Vesper",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ausartal/Skemify.git"
+    "url": "git+https://github.com/altovesper/Skemify.git"
   },
-  "homepage": "https://github.com/ausartal/Skemify#readme",
+  "homepage": "https://github.com/altovesper/Skemify#readme",
   "engines": {
     "node": ">=20"
   },
