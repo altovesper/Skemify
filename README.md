@@ -30,7 +30,7 @@ Proyek [SCRIPTA Team](https://scripta.web.id).
 
 ## Masalah yang dihadapi
 
-Mahasiswa PENS wajib mengumpulkan minimal **3,0 SKEM** untuk lulus. Satu kegiatan sering hanya bernilai 0,02 sampai 0,1, jadi formulir yang harus diisi ada belasan sampai puluhan. Setiap formulir berisi data yang hampir sama, harus dilampiri sertifikat, lalu dicetak untuk ditandatangani Dosen Wali. Mengetik ulang semuanya satu per satu adalah bagian paling melelahkan.
+Mahasiswa PENS wajib mengumpulkan minimal **3,0 SKEM** untuk lulus. Satu kegiatan sering hanya bernilai 0,05 sampai 0,1, jadi formulir yang harus diisi ada belasan sampai puluhan. Setiap formulir berisi data yang hampir sama, harus dilampiri sertifikat, lalu dicetak untuk ditandatangani Dosen Wali. Mengetik ulang semuanya satu per satu adalah bagian paling melelahkan.
 
 Skemify menghapus pekerjaan berulang itu.
 
@@ -102,7 +102,7 @@ Skemify menghapus pekerjaan berulang itu.
   </tr>
   <tr>
     <td align="center"><sub>Progres per komponen dan status pengajuan</sub></td>
-    <td align="center"><sub>Beranda: tiga langkah dari sertifikat ke formulir</sub></td>
+    <td align="center"><sub>Beranda: tulis nama sekali, semua lembar terisi</sub></td>
   </tr>
 </table>
 
