@@ -1,6 +1,6 @@
 # Logo Skemify
 
-Huruf S yang ditulis di atas sertifikat dan map. Ceritanya ada di [`index.html`](index.html) (buka setelah `npm install`, karena hurufnya diambil dari `node_modules`).
+Sertifikat masuk ke map, dan keduanya jadi huruf S. Ceritanya ada di [`index.html`](index.html) (buka setelah `npm install`, karena hurufnya diambil dari `node_modules`).
 
 | Berkas | Untuk |
 |---|---|
@@ -12,9 +12,9 @@ Huruf S yang ditulis di atas sertifikat dan map. Ceritanya ada di [`index.html`]
 
 | Warna | Hex |
 |---|---|
-| Tinta | `#12281C` |
+| Merah muda | `#FF94BD` |
+| Mawar | `#E85F95` |
 | Hijau map | `#2FC177` |
-| Hijau dalam | `#159A57` |
-| Merah muda | `#FFD0E0` |
+| Tinta | `#12281C` |
 
 Membuat ulang semua berkas: `python docs/brand/src/build.py`. Butuh `fonttools`, `brotli`, `pillow`, dan Chrome.
