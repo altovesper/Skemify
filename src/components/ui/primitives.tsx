@@ -71,7 +71,3 @@ export function Section({ no, title, aside, children }: SectionProps) {
     </section>
   );
 }
-
-export function Logo({ size = 40 }: { size?: number }) {
-  return <img src={`${import.meta.env.BASE_URL}logo-sm.png`} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
-}

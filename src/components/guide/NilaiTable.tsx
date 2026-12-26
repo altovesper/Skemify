@@ -15,11 +15,11 @@ function Matrix({ a, filter }: { a: Aktivitas; filter: string }) {
   const hasTingkat = a.tingkatLabel !== '' && tingkat.some((t) => t !== '');
 
   return (
-    <article className="overflow-hidden rounded-[3px] border-2 border-ink bg-sheet">
+    <article className="overflow-hidden rounded-[3px] border border-ink bg-sheet">
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 border-b-2 border-ink bg-white px-4 py-3">
         <h4 className="max-w-2xl font-display text-[15.5px] leading-snug font-bold">{a.judul}</h4>
         <p className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
-          {a.durasi && <span className="rounded-full border border-line bg-sheet px-2 py-0.5 font-semibold">{a.durasi}</span>}
+          {a.durasi && <span className="rounded-[3px] border border-line bg-sheet px-2 py-0.5 font-semibold">{a.durasi}</span>}
           <span className="text-muted">Bukti: {a.lampiran.join(' / ')}</span>
         </p>
       </header>

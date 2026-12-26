@@ -43,7 +43,7 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col">
-      <Header />
+      <Header wide={landing} />
       {view === 'progress' && <Page><ProgressView /></Page>}
       {view === 'guide' && <Page><GuideView /></Page>}
       {landing && <Page><Landing /></Page>}

@@ -37,7 +37,7 @@ function ScoreTable({ komponen, rows, owned }: { komponen: 1 | 2; rows: Readonly
   const st = KOMPONEN_STYLE[komponen];
   const total = rows.reduce((a, r) => a + r.nilai, 0);
   return (
-    <div className="overflow-hidden rounded-[3px] border-2 border-ink bg-sheet shadow-[4px_4px_0_var(--color-ink)]">
+    <div className="overflow-hidden rounded-[3px] border border-ink bg-sheet">
       <div className={`flex items-center justify-between px-4 py-2.5 ${st.soft}`}>
         <h3 className="font-display text-[17px] font-bold">Komponen {komponen}</h3>
         <span className="font-mono text-[13px] font-medium">Total {fmtKredit(total)}</span>
@@ -70,7 +70,7 @@ function Composition() {
   );
   return (
     <div>
-      <div className="flex h-20 overflow-hidden rounded-[3px] border-2 border-ink shadow-[4px_4px_0_var(--color-ink)]" role="img" aria-label={`Komposisi 3,0: Komponen 1 ${k1}, Komponen 2 ${k2}, Komponen 3 sisanya ${sisa}`}>
+      <div className="flex h-20 overflow-hidden rounded-[3px] border border-ink" role="img" aria-label={`Komposisi 3,0: Komponen 1 ${k1}, Komponen 2 ${k2}, Komponen 3 sisanya ${sisa}`}>
         {part(k1, 'Komponen 1', 1)}
         {part(k2, 'Komp. 2', 2)}
         {part(sisa, 'Komponen 3 (sisa)', 3)}
@@ -128,10 +128,10 @@ export function GuideView() {
             <ScoreTable komponen={1} rows={KOMPONEN_1} owned={owned} />
             <div className="flex flex-col gap-5">
               <ScoreTable komponen={2} rows={KOMPONEN_2} owned={owned} />
-              <div className="rounded-[3px] border-2 border-ink bg-sheet p-4 shadow-[4px_4px_0_var(--color-ink)]">
+              <div className="rounded-[3px] border border-ink bg-sheet p-4">
                 <h3 className="font-display text-[17px] font-bold">Bobot ditentukan oleh</h3>
                 <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {FAKTOR_NILAI.map((f) => <li key={f} className="rounded-full border border-line bg-white px-3 py-1 text-[13px] font-medium">{f}</li>)}
+                  {FAKTOR_NILAI.map((f) => <li key={f} className="rounded-[3px] border border-line bg-white px-3 py-1 text-[13px] font-medium">{f}</li>)}
                 </ul>
               </div>
             </div>
@@ -142,7 +142,7 @@ export function GuideView() {
           <Heading no="03 · Tingkat kegiatan" title="Tingkat dilihat dari asal peserta" lead="Bukan dari lokasi acara. Lomba yang pesertanya dari seluruh Indonesia tetap Nasional walau digelar di Surabaya." />
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {TINGKAT_DEFINISI.map((t, i) => (
-              <li key={t.tingkat} className={`rounded-[3px] border-2 border-ink p-4 ${t.tingkat === INTERNASIONAL ? 'bg-sun shadow-[4px_4px_0_var(--color-ink)]' : 'bg-sheet'}`}>
+              <li key={t.tingkat} className={`rounded-[3px] border border-ink p-4 ${t.tingkat === INTERNASIONAL ? 'bg-sun' : 'bg-sheet'}`}>
                 <p className="font-mono text-[11px] tracking-widest text-ink/60 uppercase">Tingkat {i + 1}</p>
                 <h3 className="font-display text-[19px] font-extrabold">{t.tingkat}</h3>
                 <p className="mt-1 text-[13px] leading-snug">{t.aturan}</p>
@@ -165,8 +165,8 @@ export function GuideView() {
           <Heading no="06 · Alur" title="Dari kegiatan sampai nilai tercatat" />
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ALUR.map((a, i) => (
-              <li key={a.judul} className="relative flex flex-col rounded-[3px] border-2 border-ink bg-sheet p-4">
-                <span className="mb-2 grid size-8 place-items-center rounded-full border-2 border-ink bg-sun font-display text-[16px] font-extrabold">{i + 1}</span>
+              <li key={a.judul} className="relative flex flex-col rounded-[3px] border border-ink bg-sheet p-4">
+                <span className="mb-2 grid size-8 place-items-center rounded-[2px] border border-ink bg-sun font-display text-[16px] font-extrabold">{i + 1}</span>
                 <h3 className="font-display text-[16px] leading-tight font-bold">{a.judul}</h3>
                 <p className="mt-1 flex-1 text-[13px] leading-snug text-muted">{a.isi}</p>
                 {a.tautan && (
@@ -219,7 +219,7 @@ export function GuideView() {
           <Heading no="11 · Hindari" title="Kesalahan umum pengisian" lead="Dari pedoman. Skemify mengingatkan beberapa di antaranya saat kamu mengisi." />
           <ul className="grid gap-3 sm:grid-cols-2">
             {KESALAHAN_UMUM.map((k, i) => (
-              <li key={k.judul} className="flex gap-3 rounded-[3px] border-2 border-ink bg-sheet p-4">
+              <li key={k.judul} className="flex gap-3 rounded-[3px] border border-ink bg-sheet p-4">
                 <span className="font-display text-[26px] leading-none font-extrabold text-brick">{i + 1}</span>
                 <div>
                   <h3 className="font-display text-[15.5px] font-bold">{k.judul}</h3>

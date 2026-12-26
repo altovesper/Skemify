@@ -9,7 +9,7 @@ export function ScriptaMark({ size = 44 }: { size?: number }) {
   return <img src={`${import.meta.env.BASE_URL}${file}`} alt="" width={size} height={size} className="shrink-0 object-contain" style={{ width: size, height: size }} />;
 }
 
-/** Popup perkenalan SCRIPTA Team: tampil sekali tiap sesi browser, bisa dibuka lagi dari menu Data. */
+/** Perkenalan SCRIPTA Team, dibuka dari menu Data. Tidak muncul sendiri supaya layar pertama langsung bisa dipakai. */
 export function ScriptaPromo() {
   const open = useStore((s) => s.promoOpen);
   const ref = useRef<HTMLDialogElement>(null);
@@ -28,7 +28,7 @@ export function ScriptaPromo() {
       ref={ref}
       onClose={close}
       onClick={(e) => e.target === e.currentTarget && close()}
-      className="promo m-auto w-[min(540px,94vw)] overflow-visible rounded-[6px] border-2 border-ink bg-sheet p-0 text-ink shadow-[7px_7px_0_var(--color-ink)] backdrop:bg-ink/60 backdrop:backdrop-blur-[2px]"
+      className="promo m-auto w-[min(540px,94vw)] overflow-visible rounded-[6px] border border-ink bg-sheet p-0 text-ink backdrop:bg-ink/60 backdrop:backdrop-blur-[2px]"
     >
       <div className="relative overflow-hidden rounded-[4px]">
         <div className="flex items-center gap-4 border-b-2 border-ink bg-navy px-6 py-5 text-sheet">

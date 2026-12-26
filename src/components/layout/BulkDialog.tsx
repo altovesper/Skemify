@@ -25,7 +25,7 @@ export function BulkDialog({ ids, onClose }: { ids: string[]; onClose: () => voi
   const bind = (k: keyof typeof form) => ({ value: form[k], onChange: (e: { target: { value: string } }) => setForm({ ...form, [k]: e.target.value }) });
 
   return (
-    <dialog ref={ref} onClose={onClose} className="m-auto w-[min(420px,92vw)] rounded-[4px] border-2 border-ink bg-sheet p-0 text-ink backdrop:bg-ink/40">
+    <dialog ref={ref} onClose={onClose} className="m-auto w-[min(420px,92vw)] rounded-[4px] border border-ink bg-sheet p-0 text-ink backdrop:bg-ink/40">
       <form method="dialog" className="flex flex-col gap-3 p-5" onSubmit={(e) => { e.preventDefault(); apply(); }}>
         <h2 className="font-display text-[18px] font-bold">Edit massal ({ids.length} kegiatan)</h2>
         <p className="text-[13px] text-muted">Isi hanya kolom yang ingin diseragamkan. Yang kosong dibiarkan seperti semula.</p>

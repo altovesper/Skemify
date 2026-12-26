@@ -31,7 +31,7 @@ export function Strategi() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-      <div className="rounded-[4px] border-2 border-ink bg-sheet p-5 shadow-[5px_5px_0_var(--color-ink)]">
+      <div className="rounded-[4px] border border-ink bg-sheet p-5">
         <p className="font-mono text-[11px] tracking-widest text-muted uppercase">Di mana poin terbesar</p>
         <h3 className="mt-1 font-display text-[24px] leading-tight font-extrabold">
           Satu prestasi internasional bisa bernilai {fmtKredit(NILAI_TERTINGGI)}.
@@ -56,7 +56,7 @@ export function Strategi() {
         </ul>
       </div>
 
-      <div className="rounded-[4px] border-2 border-ink bg-navy p-5 text-sheet shadow-[5px_5px_0_var(--color-ink)]">
+      <div className="rounded-[4px] border border-ink bg-navy p-5 text-sheet">
         <p className="font-mono text-[11px] tracking-widest text-sun uppercase">Butuh berapa kegiatan?</p>
         <h3 className="mt-1 font-display text-[22px] leading-tight font-extrabold">
           {butuh > 0 ? `Untuk menutup sisa ${fmtKredit(butuh)}` : 'Sisa Komponen 3 sudah tertutup'}

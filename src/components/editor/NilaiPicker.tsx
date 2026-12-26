@@ -58,7 +58,7 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
   };
 
   return (
-    <div className="rounded-[3px] border-2 border-ink bg-sheet p-3.5 shadow-[3px_3px_0_var(--color-ink)] sm:col-span-2">
+    <div className="rounded-[3px] border border-ink bg-sheet p-3.5 sm:col-span-2">
       <div className="mb-2.5 flex items-start justify-between gap-3">
         <div>
           <p className="font-display text-[15.5px] font-bold">Hitung nilai dari tabel pedoman</p>

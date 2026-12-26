@@ -25,7 +25,7 @@ export function DropArea({ big = false }: { big?: boolean }) {
         }}
         className={`group flex w-full flex-col items-center gap-2 rounded-[4px] border-2 border-dashed border-navy/45 bg-sheet text-center transition-colors hover:border-navy hover:bg-sun-soft/50 ${big ? 'px-6 py-12' : 'px-6 py-9'}`}
       >
-        <span className="grid size-14 place-items-center rounded-full border-2 border-ink bg-sun text-ink shadow-[3px_3px_0_var(--color-ink)] transition-transform group-hover:-translate-y-0.5">
+        <span className="grid size-14 place-items-center rounded-full border border-ink bg-sun text-ink transition-transform group-hover:-translate-y-0.5">
           <Icon name="upload" size={24} />
         </span>
         <span className="font-display text-[19px] font-bold">Seret sertifikat ke sini</span>
@@ -47,7 +47,7 @@ export function CatalogGrid({ columns = 2 }: { columns?: 2 | 3 }) {
           </p>
           <div className={`grid grid-cols-1 gap-1.5 ${columns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {CATALOG.filter((c) => c.komponen === k).map((c) => (
-              <button key={c.id} type="button" onClick={() => actions.addEntry(c.id)} className="flex items-center justify-between gap-2 rounded-[3px] border border-line bg-sheet px-3 py-2 text-left transition-all hover:-translate-y-px hover:border-navy hover:bg-white hover:shadow-[2px_2px_0_var(--color-navy)]">
+              <button key={c.id} type="button" onClick={() => actions.addEntry(c.id)} className="flex items-center justify-between gap-2 rounded-[3px] border border-line bg-sheet px-3 py-2 text-left transition-all hover:-translate-y-px hover:border-navy hover:bg-white">
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-semibold">{c.label}</span>
                   <span className="block truncate text-[12px] text-muted">{c.hint}</span>

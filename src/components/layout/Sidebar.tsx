@@ -105,7 +105,7 @@ export function Sidebar({ onOpen }: { onOpen: () => void }) {
                 type="button"
                 role="radio"
                 aria-checked={mode === m.id}
-                className="rounded-[4px] border-2 border-ink px-2 py-1.5 text-left leading-tight"
+                className="rounded-[4px] border border-ink px-2 py-1.5 text-left leading-tight"
                 style={mode === m.id ? { background: 'var(--color-sun-soft)' } : undefined}
                 onClick={() => chooseMode(m.id)}
               >

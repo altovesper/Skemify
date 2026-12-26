@@ -57,7 +57,7 @@ function DrawPad({ canvasRef, onInk }: { canvasRef: React.RefObject<HTMLCanvasEl
       onPointerUp={() => (last.current = null)}
       onPointerCancel={() => (last.current = null)}
       aria-label="Area menggambar tanda tangan"
-      className="block w-full cursor-crosshair touch-none rounded-[3px] border-2 border-ink bg-white"
+      className="block w-full cursor-crosshair touch-none rounded-[3px] border border-ink bg-white"
       style={{ aspectRatio: `${W} / ${H}`, backgroundImage: 'linear-gradient(transparent calc(100% - 44px), #d8d0bd calc(100% - 44px), #d8d0bd calc(100% - 43px), transparent calc(100% - 43px))' }}
     />
   );
@@ -114,7 +114,7 @@ export function SignatureDialog({ onClose }: { onClose: () => void }) {
   );
 
   return (
-    <dialog ref={ref} onClose={onClose} className="m-auto w-[min(600px,94vw)] rounded-[4px] border-2 border-ink bg-sheet p-0 text-ink shadow-[5px_5px_0_var(--color-ink)] backdrop:bg-ink/50">
+    <dialog ref={ref} onClose={onClose} className="m-auto w-[min(600px,94vw)] rounded-[4px] border border-ink bg-sheet p-0 text-ink backdrop:bg-ink/50">
       <div className="flex flex-col gap-3 p-5">
         <div>
           <h2 className="font-display text-[20px] font-bold">Tanda tangan mahasiswa</h2>

@@ -70,8 +70,8 @@ export function Preview({ profile, entry }: PreviewProps) {
           </span>
         )}
       </div>
-      <div className="scroll-thin min-h-0 flex-1 overflow-auto bg-[#d9d3c3] p-4">
-        {!entry && <p className="mx-auto mt-16 max-w-xs text-center text-[14px] text-[#4a4538]">Pilih atau buat kegiatan untuk melihat formulirnya di sini.</p>}
+      <div className="scroll-thin min-h-0 flex-1 overflow-auto bg-[#d5d8e6] p-4">
+        {!entry && <p className="mx-auto mt-16 max-w-xs text-center text-[14px] text-ink">Pilih atau buat kegiatan untuk melihat formulirnya di sini.</p>}
         {error && <p className="rounded-[3px] bg-brick-soft p-3 text-[13px] text-brick">{error}</p>}
         {entry && bytes && (
           <div className="mx-auto max-w-[640px]">

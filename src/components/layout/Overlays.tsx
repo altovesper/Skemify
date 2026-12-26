@@ -5,7 +5,7 @@ export function Toast() {
   const notice = useStore((s) => s.notice);
   if (!notice) return null;
   return (
-    <div role="status" className={`fixed bottom-16 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-[3px] border-2 border-ink px-4 py-2 text-[13.5px] font-medium shadow-[3px_3px_0_var(--color-ink)] lg:bottom-6 ${notice.tone === 'error' ? 'bg-brick-soft text-brick' : 'bg-sheet text-ink'}`}>
+    <div role="status" className={`fixed bottom-16 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 rounded-[3px] border border-ink px-4 py-2 text-[13.5px] font-medium lg:bottom-6 ${notice.tone === 'error' ? 'bg-brick-soft text-brick' : 'bg-sheet text-ink'}`}>
       {notice.text}
     </div>
   );

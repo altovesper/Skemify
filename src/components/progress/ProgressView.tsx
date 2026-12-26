@@ -11,7 +11,7 @@ import { Section, StatusBadge } from '@/components/ui/primitives';
 function Bar({ sah, menunggu, target, tall = false }: { sah: number; menunggu: number; target: number; tall?: boolean }) {
   const pct = (n: number) => `${Math.min(100, (n / target) * 100)}%`;
   return (
-    <div className={`relative overflow-hidden rounded-full border-2 border-ink bg-sheet ${tall ? 'h-6' : 'h-3.5'}`} role="img" aria-label={`${fmtKredit(sah)} disetujui, ${fmtKredit(menunggu)} menunggu, target ${fmtKredit(target)}`}>
+    <div className={`relative overflow-hidden rounded-[2px] border border-ink bg-sheet ${tall ? 'h-6' : 'h-3.5'}`} role="img" aria-label={`${fmtKredit(sah)} disetujui, ${fmtKredit(menunggu)} menunggu, target ${fmtKredit(target)}`}>
       <div className="absolute inset-y-0 left-0 bg-sun" style={{ width: pct(sah + menunggu) }} />
       <div className="absolute inset-y-0 left-0 bg-leaf" style={{ width: pct(sah) }} />
     </div>
