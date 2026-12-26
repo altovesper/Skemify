@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { signatureFromCanvas, signatureFromImage } from '@/services/signature';
 import { actions, notify, useStore } from '@/state/store';
-import { Button } from '@/components/ui/primitives';
+import { Icon } from '@/components/ui/icons';
 
 const W = 560;
 const H = 220;
@@ -57,8 +57,8 @@ function DrawPad({ canvasRef, onInk }: { canvasRef: React.RefObject<HTMLCanvasEl
       onPointerUp={() => (last.current = null)}
       onPointerCancel={() => (last.current = null)}
       aria-label="Area menggambar tanda tangan"
-      className="block w-full cursor-crosshair touch-none rounded-[3px] border border-ink bg-white"
-      style={{ aspectRatio: `${W} / ${H}`, backgroundImage: 'linear-gradient(transparent calc(100% - 44px), #d8d0bd calc(100% - 44px), #d8d0bd calc(100% - 43px), transparent calc(100% - 43px))' }}
+      className="sg-pad"
+      style={{ aspectRatio: `${W} / ${H}` }}
     />
   );
 }
@@ -107,79 +107,41 @@ export function SignatureDialog({ onClose }: { onClose: () => void }) {
     onClose();
   };
 
-  const tab = (m: Mode, label: string) => (
-    <button type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)} className={`flex-1 border-b-[3px] py-2 text-[13.5px] font-semibold ${mode === m ? 'border-sun text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
-      {label}
-    </button>
-  );
-
   return (
-    <dialog ref={ref} onClose={onClose} className="m-auto w-[min(600px,94vw)] rounded-[4px] border border-ink bg-sheet p-0 text-ink backdrop:bg-ink/50">
-      <div className="flex flex-col gap-3 p-5">
-        <div>
-          <h2 className="font-display text-[20px] font-bold">Tanda tangan mahasiswa</h2>
-          <p className="text-[13px] text-muted">Tercetak transparan di atas nama pada bagian IV. Tersimpan hanya di browser ini.</p>
-        </div>
-
-        <div role="tablist" className="flex border-b border-line">
-          {tab('draw', 'Gambar langsung')}
-          {tab('upload', 'Unggah foto')}
-        </div>
-
-        <div className={mode === 'draw' ? '' : 'hidden'}>
-          <DrawPad canvasRef={canvasRef} onInk={() => setInked(true)} />
-          <p className="mt-1.5 text-[12px] text-muted">Tanda tangan di dalam kotak. Garis abu-abu hanya penuntun, tidak ikut tercetak.</p>
-        </div>
-
-        {mode === 'upload' && (
-          <div className="flex flex-col gap-2">
-            <input ref={picker} type="file" accept="image/*" hidden onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ''; }} />
-            <button
-              type="button"
-              onClick={() => picker.current?.click()}
-              className="grid min-h-40 place-items-center rounded-[3px] border-2 border-dashed border-navy/40 bg-white p-4 text-center hover:border-navy"
-            >
-              {uploaded ? (
-                <img src={uploaded} alt="Pratinjau tanda tangan" className="max-h-32" />
-              ) : (
-                <span className="text-[13.5px] text-muted">{busy ? 'Memproses...' : 'Klik untuk memilih foto tanda tangan. Latar kertas dihapus otomatis.'}</span>
-              )}
-            </button>
-            <p className="text-[12px] text-muted">Foto tinta gelap di kertas putih dengan cahaya merata hasilnya paling bersih.</p>
-          </div>
-        )}
-
-        {existing && (
-          <div className="flex items-center gap-3 rounded-[3px] border border-line-soft bg-white px-3 py-2 text-[12.5px] text-muted">
-            <img src={existing} alt="" className="h-8" /> Tanda tangan tersimpan saat ini akan diganti jika kamu menyimpan.
-          </div>
-        )}
-
-        <div className="flex items-center justify-between gap-2">
-          <Button variant="ghost" onClick={clear} disabled={!inked && !uploaded}>Hapus</Button>
-          <div className="flex gap-2">
-            <Button variant="ghost" onClick={onClose}>Batal</Button>
-            <Button variant="primary" icon="check" onClick={save} disabled={mode === 'draw' ? !inked : !uploaded}>Simpan</Button>
-          </div>
-        </div>
+    <dialog ref={ref} onClose={onClose} className="dlg" aria-labelledby="ttd-h">
+      <h2 id="ttd-h">Tanda tanganmu</h2>
+      <p className="mt-1.5">Tercetak di atas namamu pada bagian IV. Tersimpan hanya di browser ini.</p>
+      <div className="sg-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={mode === 'draw'} onClick={() => setMode('draw')}>Gambar di sini</button>
+        <button type="button" role="tab" aria-selected={mode === 'upload'} onClick={() => setMode('upload')}>Dari foto</button>
+      </div>
+      <div className={mode === 'draw' ? '' : 'hidden'}><DrawPad canvasRef={canvasRef} onInk={() => setInked(true)} /></div>
+      {mode === 'upload' && (
+        <>
+          <input ref={picker} type="file" accept="image/*" hidden onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ''; }} />
+          <button type="button" onClick={() => picker.current?.click()} className="sg-foto">
+            {uploaded ? <img src={uploaded} alt="Pratinjau tanda tangan" /> : <span>{busy ? 'Memproses foto' : 'Pilih foto tanda tangan'}<small>Tinta gelap di kertas putih, cahaya merata. Latarnya dihapus otomatis.</small></span>}
+          </button>
+        </>
+      )}
+      {existing && <p className="mt-3">Tanda tangan yang tersimpan sekarang akan diganti.</p>}
+      <div className="dlg-end mt-5">
+        <button type="button" className="btn mr-auto" onClick={clear} disabled={!inked && !uploaded}>Bersihkan</button>
+        <button type="button" className="btn" onClick={onClose}>Batal</button>
+        <button type="button" className="btn btn-utama" onClick={save} disabled={mode === 'draw' ? !inked : !uploaded}>Simpan tanda tangan</button>
       </div>
     </dialog>
   );
 }
 
-/** Ringkasan tanda tangan tersimpan dengan tombol membuat, mengganti, atau menghapus. */
 export function SignatureControl() {
   const sig = useStore((s) => s.profile.tandaTangan);
   const [open, setOpen] = useState(false);
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {sig ? (
-        <img src={sig} alt="Tanda tangan tersimpan" className="h-10 max-w-32 rounded-[3px] border border-line bg-white px-1.5 object-contain" />
-      ) : (
-        <span className="text-[14.5px] text-muted">Kosong, untuk tanda tangan basah.</span>
-      )}
-      <Button icon="edit" onClick={() => setOpen(true)}>{sig ? 'Ganti' : 'Buat tanda tangan'}</Button>
-      {sig && <Button variant="ghost" onClick={() => actions.updateProfile({ tandaTangan: '' })}>Hapus</Button>}
+    <div className="sg">
+      <div>{sig ? <img src={sig} alt="Tanda tangan tersimpan" /> : <span>Dibiarkan kosong untuk tanda tangan basah</span>}</div>
+      <button type="button" className="btn btn-garis" onClick={() => setOpen(true)}><Icon name="edit" size={19} />{sig ? 'Ganti' : 'Buat tanda tangan'}</button>
+      {sig && <button type="button" className="link" onClick={() => actions.updateProfile({ tandaTangan: '' })}>Hapus</button>}
       {open && <SignatureDialog onClose={() => setOpen(false)} />}
     </div>
   );

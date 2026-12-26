@@ -1,7 +1,4 @@
-import { fmtKredit } from '@/domain/progress';
 import {
-  INTERNASIONAL,
-  NILAI_TERTINGGI,
   TINGKAT_DEFINISI,
   aktivitasByBidang,
   getAktivitas,
@@ -58,9 +55,9 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
 
   return (
     <>
-        <Field label="Jenis kegiatan" htmlFor="n-aktivitas" >
+        <Field className="is-wide" label="Jenis kegiatan" htmlFor="n-aktivitas">
           <select id="n-aktivitas" className="input" value={entry.aktivitasId ?? ''} onChange={(e) => apply({ aktivitasId: e.target.value })}>
-            <option value="">Pilih jenis kegiatan...</option>
+            <option value="">Pilih jenis kegiatan</option>
             {aktivitas.map((x) => (
               <option key={x.id} value={x.id}>
                 {x.judul}
@@ -73,7 +70,7 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
         {showTingkat && (
           <Field label={a.tingkatLabel} htmlFor="n-tingkat">
             <select id="n-tingkat" className="input" value={entry.tingkat ?? ''} onChange={(e) => apply({ tingkat: e.target.value })}>
-              <option value="">Pilih...</option>
+              <option value="">Pilih</option>
               {tOpts.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -86,7 +83,7 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
         {showPeran && (
           <Field label={a.peranLabel} htmlFor="n-peran">
             <select id="n-peran" className="input" value={entry.peran ?? ''} onChange={(e) => apply({ peran: e.target.value })}>
-              <option value="">Pilih...</option>
+              <option value="">Pilih</option>
               {pOpts.map((p) => (
                 <option key={p} value={p}>
                   {p}
@@ -97,20 +94,13 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
         )}
 
       {a && showTingkat && a.tingkatLabel === 'Tingkat' && (
-        <details className="text-[14.5px] leading-normal">
-          <summary className="cursor-pointer font-semibold underline underline-offset-3">Cara menentukan tingkat</summary>
-          <ul className="mt-1.5 flex flex-col gap-1.5">
-            {TINGKAT_DEFINISI.map((t) => (
-              <li key={t.tingkat}>
-                <strong className="text-ink">{t.tingkat}:</strong> {t.aturan}
-              </li>
-            ))}
-            <li>Tingkat dilihat dari asal peserta, bukan lokasi acara. Lomba yang pesertanya dari seluruh Indonesia tetap Nasional walau digelar di Surabaya.</li>
+        <details className="is-wide nl-tahu">
+          <summary>Cara menentukan tingkat</summary>
+          <ul>
+            {TINGKAT_DEFINISI.map((t) => <li key={t.tingkat}><b>{t.tingkat}.</b> {t.aturan}</li>)}
+            <li>Yang dilihat asal peserta, bukan lokasi acara.</li>
           </ul>
         </details>
-      )}
-      {a && entry.tingkat !== INTERNASIONAL && a.opsi.some((o) => o.nilai === NILAI_TERTINGGI) && (
-        <p className="text-[14.5px] leading-normal">Tingkat Internasional bernilai paling tinggi, hingga {fmtKredit(NILAI_TERTINGGI)} untuk kegiatan ini.</p>
       )}
     </>
   );
