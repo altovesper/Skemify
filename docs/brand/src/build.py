@@ -12,12 +12,12 @@ INK, GREEN, PINK, ROSE, WHITE = "#12281C", "#2FC177", "#FF94BD", "#E85F95", "#FF
 
 # 96 unit grid. Three bars of 24 and two slots of 8 make the S. Both halves are the same hook turned 180 degrees:
 # the upper one is a certificate with a folded corner, the lower one a folder with its tab.
-CERT = "M70 4H38a28 28 0 0 0 0 56h12L62 36H38a4 4 0 0 1 0-8h40a8 8 0 0 0 8-8z"
+CERT = "M70 4H38a28 28 0 0 0 0 56h3L53 36H38a4 4 0 0 1 0-8h40a8 8 0 0 0 8-8z"
 FOLD = "M70 4l16 16H76a6 6 0 0 1-6-6z"
 FOLDER = "M10 70a6 6 0 0 1 6-6h12c3 0 4 1 6 4h24a4 4 0 0 0 0-8H40l12-24h6a28 28 0 0 1 0 56H18a8 8 0 0 1-8-8z"
 
 # 24 px and below: slots grow to 11, the folded corner and the tab go.
-SMALL_CERT = "M78 4H37.5a27.5 27.5 0 0 0 0 55H50l11-22H37.5a5.5 5.5 0 0 1 0-11H78a8 8 0 0 0 8-8v-6a8 8 0 0 0-8-8z"
+SMALL_CERT = "M78 4H37.5a27.5 27.5 0 0 0 0 55H42l11-22H37.5a5.5 5.5 0 0 1 0-11H78a8 8 0 0 0 8-8v-6a8 8 0 0 0-8-8z"
 SMALL_FOLDER = "M18 92h40.5a27.5 27.5 0 0 0 0-55H52L41 59h17.5a5.5 5.5 0 0 1 0 11H18a8 8 0 0 0-8 8v6a8 8 0 0 0 8 8z"
 
 # one colour: a gap keeps the two halves apart, the folded corner becomes a cut
