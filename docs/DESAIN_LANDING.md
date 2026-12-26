@@ -1,77 +1,87 @@
-# Rencana desain Skemify: kertas rangkap
+# Rencana desain Skemify: map kegiatan
 
-26 Des 2026. Berlaku untuk landing, logo, dan token warna aplikasi.
+26 Des 2026. Menggantikan desain kertas rangkap. Berlaku untuk halaman utama, ruang kerja, Progres, Info Nilai, dan logo.
 
-## Masalah tampilan lama
+## Kenapa diganti
 
-- Garis tebal, bayangan keras, kuning, krem, dan Bricolage Grotesque adalah gaya Jajanin. Tidak ada yang bercerita tentang formulir.
-- Logonya maskot kertas tersenyum dengan kaca pembesar. Garisnya hilang di latar terang, tidak terbaca di 16 px, dan kaca pembesar menjanjikan pencarian, padahal kerja Skemify adalah mengisi.
-- Aksi utama hanya tombol. Area jatuhkan sertifikat yang sebenarnya ada di bawah tiga bagian lain.
-- Angka "0,02 per kegiatan" tidak ada di tabel nilai yang dipakai aplikasi. Nilai terkecilnya 0,05.
+- Halaman mengisi berupa tabel formulir yang diketik langsung. Kotaknya kecil, dan orang tidak yakin mana yang bisa diklik.
+- Kertas karbon bercerita tentang menyalin. Yang dilakukan pengguna adalah mengumpulkan sertifikat sampai cukup untuk lulus.
+- Warna pucat, garis tabel, dan sudut siku membuat semua halaman terlihat sama.
+
+## Yang dipelajari dari luar
+
+Dilihat 26 Des 2026.
+
+| Situs | Layar pertamanya | Yang diambil |
+|---|---|---|
+| Smallpdf | Satu area taruh berkas berwarna penuh | Area taruh adalah hero |
+| TinyPNG | Kotak taruh di atas gambar dengan maskot | Karakter datang dari ilustrasi |
+| Squoosh | Bentuk merah muda besar, plus berkas contoh | Contoh untuk yang belum punya berkas |
+| Fillout, Tally | Bidang isian langsung ada di hero | Mengetik sebelum menggulir |
+| Dropbox Sign | Judul di kiri, dokumen asli di kanan | Dokumen asli sebagai gambar |
+| Wise | Judul tebal, satu warna kuat | Huruf besar, bidang datar |
+| iLovePDF | Petak daftar alat | Tidak diambil: Skemify satu alat |
+
+Sistem kredit kegiatan kampus lain (UIN Gusdur, UII, FILKOM UB, UMN, Itenas) memakai urutan unggah, periksa, rekap, cetak. Panduannya berupa tabel nilai yang panjang. Karena itu Info Nilai dimulai dari pencarian.
 
 ## Gagasan
 
-Skemify melakukan satu hal: identitas ditulis sekali, lalu muncul di semua formulir. Benda yang sudah lama melakukan itu adalah **kertas rangkap berkarbon**: lembar putih di atas, lalu merah muda, kuning, hijau, biru. Tulis di lembar pertama, tembus ke semuanya.
-
-Bentuk kerjanya mengikuti itu: **formulirnya sendiri yang diisi**. Tidak ada panel isian di kiri dan salinannya di kanan. Halaman pertama dan ruang kerja memakai komponen lembar yang sama (`FormSheet`).
+Mahasiswa menyerahkan berkas di loket kampus memakai **stopmap** berwarna. Skemify adalah mapnya.
 
 | Lapisan | Wujud |
 |---|---|
-| Logo | Tiga lembar rangkap, satu huruf S yang menembus ketiganya |
-| Halaman pertama | Kiri: tempat menaruh sertifikat dan sembilan jenis kegiatan. Kanan: formulir yang identitasnya sudah bisa diketik |
-| Ruang kerja | Daftar formulir, lembar yang diisi, lalu bukti dan nilainya |
-| Belum terisi | Baris kuning. Lembar jadi putih semua saat selesai |
-| Data | Satu lembar kecil untuk satu formulir yang harus dibuat |
-| Bagian halaman | Tiap bagian adalah lembar berikutnya, dipisah tepi perforasi |
+| Logo | Huruf S yang ditulis di atas sertifikat dan map |
+| Layar pertama | Map hijau besar. Sertifikat masuk dari atas, identitas ditulis di labelnya |
+| Kegiatan | Satu map per kegiatan, warnanya menurut kategori, isinya benda dari kegiatan itu |
+| Progres | Tumpukan map di samping penggaris. Tebal map sama dengan nilainya, toga ada di garis 3,0 |
+| Navigasi | Tab map yang menyatu dengan latar halamannya |
+| Ruang kerja | Kepala dan latarnya mengikuti warna map kegiatan yang dibuka |
 
 ## Token
 
 | Nama | Hex | Peran |
 |---|---|---|
-| Karbon | `#1C1F4A` | Latar gelap, garis, teks utama |
-| Tinta karbon | `#2E3AA8` | Isian yang tembus, tautan |
-| Putih | `#FFFFFF` | Lembar 1 |
-| Merah muda | `#F7C6D3` | Lembar 2 |
-| Kuning | `#FFDD55` | Lembar 3 dan tombol utama |
-| Hijau | `#BFE3CB` | Lembar 4 |
-| Biru | `#BBD9F2` | Lembar 5 |
-| Meja | `#C9D3F3` | Latar halaman pertama dan ruang kerja |
-| Kolom kosong | `#FFEB9C` | Baris formulir yang belum terisi |
+| Tinta | `#12281C` | Teks, tombol utama, footer |
+| Hijau map | `#2FC177` | Area taruh berkas, Mentoring |
+| Merah muda | `#FFE1EC` | Latar halaman utama |
+| Hijau muda | `#D5F3E1` | Latar Progres |
+| Biru muda | `#CFE6FF` | Latar Info Nilai |
+| Kuning | `#FFD45E` | Bagian pembacaan sertifikat |
+| Tinta pena | `#1D3FA8` | Identitas di label map |
 
-Huruf: **Archivo** (lebar 112%, tebal) untuk judul, karena serumpun dengan huruf tebal di kepala formulir. **Hanken Grotesk** untuk isi. Isian formulir memakai Hanken Grotesk tebal berwarna tinta karbon, supaya yang diketik langsung beda dari yang tercetak.
+Warna kategori ada di `src/domain/rupa.ts`: biru untuk kegiatan wajib, hijau Mentoring, kuning organisasi, merah muda seminar dan lomba, oranye minat dan bakat, ungu muda lainnya.
+
+Huruf: **Gabarito** untuk judul dan angka, **Hanken Grotesk** untuk isi, **Kalam** hanya untuk identitas di label map.
 
 ## Susunan
 
 ```
-[ meja, layar pertama ]
-  Judul, taruh sertifikat, jenis kegiatan  |  lembar formulir (bisa diketik)
-[ merah muda ] Berapa formulir? pilih nilai, lembarnya bertambah
-[ putih ]   Satu sertifikat, dari baris ke baris (bisa digeser)
-[ hijau ]   Cara dibuat, yang sengaja tidak dibuat
-[ karbon ]  Ajakan, kolom tautan, SCRIPTA
+[ merah muda ] judul + map: taruh sertifikat | label identitas
+               sembilan map kegiatan
+[ putih ]      Lulus butuh setumpuk formulir: pilih kegiatan, tumpukan berubah
+[ kuning ]     Sertifikat dan formulirnya, baris yang sama berwarna sama
+[ putih ]      Empat langkah
+[ hijau muda ] Cara kerjanya, dan yang tidak dibuat
+[ tinta ]      Ajakan, tautan, SCRIPTA
 
-[ ruang kerja ]
-  daftar formulir | lembar: Isi / Lihat PDF | bukti (merah muda)
-  unduh semua     | tombol langkah berikut  | nilai (kuning), status (hijau)
+[ ruang kerja ] daftar map | isian | PDF resmi yang ikut berubah
 ```
 
-Lebar lentur sampai 1680 px. Di ponsel, kolom ruang kerja menjadi empat tab bawah: Daftar, Isi, Bukti, PDF.
+Lebar isi sampai 1680 px. Di bawah 1240 px PDF dibuka lewat tombol. Di bawah 760 px ruang kerja menjadi tiga tab bawah: Daftar, Isi, PDF.
 
-## Aturan mengisi
+## Aturan
 
-- Satu tombol selalu memegang langkah berikutnya: "Isi 2 yang kosong" membawa kursor ke baris kosong pertama, "Lampirkan bukti" bila tinggal bukti, "Unduh PDF" bila lengkap.
-- Enter pindah ke baris berikutnya.
-- Pilihan cepat hanya muncul selama barisnya kosong.
-- Kolom kosong tidak diberi garis merah. Belum diisi bukan kesalahan.
+- Bidang datar tanpa garis tepi dan tanpa bayangan.
+- Kolom kosong berlatar kuning, bukan merah. Belum diisi bukan kesalahan.
+- Satu tombol memegang langkah berikutnya: "Isi 2 yang kosong", lalu "Unduh PDF".
+- Map bergaris miring berarti nilainya belum disetujui.
+- Satu gerak saat halaman dibuka: sertifikat naik dari map. Mati bila pengguna memilih gerak minimal.
+- Daftar dibagi lima baris per halaman.
+- Pada 1440 x 900 dan 390 x 844, tombol pilih sertifikat terlihat tanpa menggulir.
 
 ## Kritik
 
-1. **Warna bisa jadi pelangi.** Warna hanya muncul sebagai lembar kertas. Teks selalu karbon.
-2. **Draf mesin cetak sebagai hero dibuang.** Mainannya menarik sekali lihat, tetapi mendorong formulirnya turun.
-3. **Panel isian lama berupa kotak, chip, dan garis merah di sekitar pratinjau kecil.** Mata harus bolak-balik. Diganti satu lembar.
-4. **Formulir tiruan bisa disangka dokumen resmi.** Lembar isian tidak memakai logo PENS. Yang resmi hanya PDF dari mesin aplikasi, di tab "Lihat PDF".
-5. **Efek kertas mudah berlebihan.** Tanpa kerutan, selotip, atau rotasi acak.
-
-## Aturan layar pertama
-
-Pada 1440 x 900 dan 390 x 844, tempat menaruh sertifikat terlihat tanpa menggulir.
+1. **Map mirip ikon folder komputer.** Setiap map diberi isi yang berbeda, dan map utamanya punya label yang bisa ditulisi.
+2. **Banyak warna bisa ramai.** Warna selalu menunjuk kategori atau halaman. Teks dan tombol utama tetap tinta.
+3. **Huruf tulisan tangan sulit dibaca di isian panjang.** Hanya dipakai untuk identitas, dan isian formulir memakai huruf biasa.
+4. **Contoh sertifikat bisa disangka asli.** Nama kegiatan dan penyelenggaranya karangan, dan footer menyebutkannya.
