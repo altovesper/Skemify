@@ -1,36 +1,38 @@
 """Story page for the Skemify logo."""
 
-C, Y, P, B = "#1C1F4A", "#FFDD55", "#F7A9BE", "#9CC9EE"
+I, G, D, P, Y, B = "#12281C", "#2FC177", "#159A57", "#FFD0E0", "#FFD45E", "#CFE6FF"
 
 
-def s(body, w=96, h=96, cls=""):
-    return f'<svg class="{cls}" viewBox="0 0 {w} {h}" aria-hidden="true">{body}</svg>'
+def s(body, w=96, h=96, style=""):
+    return f'<svg style="{style}" viewBox="0 0 {w} {h}" aria-hidden="true">{body}</svg>'
 
 
-OLD = '<path d="M20 10H62L74 22V74Q56 88 20 84Z" fill="#fff" stroke="#c6cbd6" stroke-width="1.5"/><circle cx="38" cy="38" r="3.4" fill="#1f3864"/><circle cx="56" cy="37" r="3.4" fill="#1f3864"/><path d="M37 49Q48 57 59 48" fill="none" stroke="#1f3864" stroke-width="2.4"/><circle cx="22" cy="76" r="9" fill="#eef3f8" stroke="#a9bccd" stroke-width="4"/><path d="M15 83L8 92" stroke="#a9bccd" stroke-width="5"/><path d="M58 70L84 62V74L62 80Z" fill="#9CC9EE"/>'
-BAND = f'<path d="M14 8H82V88H14Z" fill="{B}"/><path d="M14 8H82V62H14Z" fill="{P}"/><path d="M14 8H82V35H14Z" fill="{Y}"/><path d="M66 23H31V48H65V73H30" fill="none" stroke="{C}" stroke-width="12"/>'
-FOLD = f'<path d="M20 14H78L70 38H12Z" fill="{Y}"/><path d="M12 38H70L84 58H26Z" fill="{P}"/><path d="M26 58H84L76 82H18Z" fill="{B}"/><path d="M30 26H60M32 48H64M38 70H66" stroke="{C}" stroke-width="4"/>'
-TORN = f'<path d="M14 8H82V88H14Z" fill="{B}"/><path d="M14 8H82V52L46 88H14Z" fill="{P}"/><path d="M14 8H82V22L16 88H14Z" fill="{Y}"/><path d="M66 24H32V48H64V72H30" fill="none" stroke="{C}" stroke-width="12"/>'
+SHEETS = '<path d="M28 44H90V91H28Z" fill="#9CC9EE"/><path d="M12 24H84V62H12Z" fill="#F7A9BE"/><path d="M6 5H68V34H6Z" fill="#FFDD55"/><path d="M61 19.5H26V48H70V76.5H35" fill="none" stroke="#1C1F4A" stroke-width="12"/>'
+PLAIN = f'<path d="M4 22c0-4 2-6 6-6h22l8 10h46c4 0 6 2 6 6v46H4z" fill="{D}"/><path d="M4 40h88v38c0 4-2 6-6 6H10c-4 0-6-2-6-6z" fill="{G}"/><path d="M34 62l10 10 19-21" fill="none" stroke="#fff" stroke-width="9"/>'
+PILE = f'<path d="M22 8h60c4 0 6 2 6 6v14H22z" fill="#FF94BD"/><path d="M8 28h66v20H8z" fill="{Y}"/><path d="M22 48h66v20H22z" fill="{G}"/><path d="M8 68h66v14c0 4-2 6-6 6H8z" fill="#6CB2FF"/>'
+CAP = f'<path d="M12 46h72v34c0 6-4 10-10 10H22c-6 0-10-4-10-10z" fill="{G}"/><path d="M48 6l44 20-44 20L4 26z" fill="{I}"/><path d="M48 26l32 8v20" fill="none" stroke="{Y}" stroke-width="4"/><path d="M75 52h10v12H75z" fill="{Y}"/>'
 
 DIRECTIONS = [
-    ("Maskot kertas", OLD, "Logo lama. Ramah, tetapi garisnya hilang di latar terang, dan kaca pembesar bercerita tentang mencari, bukan mengisi."),
-    ("Satu halaman, tiga pita", BAND, "S terbaca jelas. Sayangnya terlihat seperti bendera, karena lembarnya tidak punya tepi sendiri."),
-    ("Kertas bersambung", FOLD, "Lipatannya membentuk S dari samping. Terlalu dekat dengan logo pita yang sudah banyak, dan hurufnya hilang di 16 px."),
-    ("Sobekan miring", TORN, "Menjelaskan lapisan dengan baik, tetapi potongan diagonal memecah huruf S menjadi bentuk yang ramai."),
+    ("Tiga lembar rangkap", SHEETS, "Logo sebelumnya. Rapi, tetapi menggambarkan kertas karbon yang tidak lagi muncul di aplikasinya, dan sudut sikunya terasa kaku."),
+    ("Map bercentang", PLAIN, "Langsung terbaca sebagai map. Sayangnya mirip ikon folder di komputer, dan tidak ada yang menyebut Skemify."),
+    ("Tumpukan map", PILE, "Cocok dengan halaman Progres. Di 16 px tinggal empat garis warna, dan orang membacanya sebagai grafik."),
+    ("Toga di atas map", CAP, "Menunjuk ke kelulusan. Toganya lebih besar daripada mapnya, jadi terbaca sebagai logo bimbingan belajar."),
 ]
 
 
-def page(mark):
+def page(mark, stroke, s_path):
     dirs = "".join(f"<li>{s(d)}<h3>{n}</h3><p>{t}</p></li>" for n, d, t in DIRECTIONS)
-    dirs += f"<li class='pick'>{s(mark())}<h3>Tiga lembar bertangga</h3><p>Dipilih. Tiap lembar punya tepi, dan S harus melewati ketiganya supaya utuh.</p></li>"
-    grid = "".join(f'<path d="M{i} 0V96M0 {i}H96" stroke="#1C1F4A" stroke-opacity="{.35 if i == 48 else .13}" stroke-width=".25"/>' for i in range(0, 97, 8))
-    sizes = "".join(f'<figure>{s(mark(small=px <= 24))}<figcaption>{px} px</figcaption></figure>'.replace("<svg ", f'<svg style="width:{px}px;height:{px}px" ') for px in (96, 48, 32, 24, 16))
+    dirs += f"<li>{s(mark())}<h3>S di kertas dan map</h3><p>Dipilih. Huruf S baru utuh kalau sertifikatnya sudah masuk ke map.</p></li>"
+    grid = "".join(f'<path d="M{i} 0V96M0 {i}H96" stroke="{I}" stroke-opacity="{.4 if i == 48 else .14}" stroke-width=".25"/>' for i in range(0, 97, 8))
+    sizes = "".join(f'<figure>{s(mark(small=px <= 24), style=f"width:{px}px;height:{px}px")}<figcaption>{px} px</figcaption></figure>' for px in (96, 48, 32, 24, 16))
     parts = [
-        ("Lembar kuning", f'<path d="M6 5H68V34H6Z" fill="{Y}"/><path d="M61 19.5H26V34" fill="none" stroke="{C}" stroke-width="12"/>', "Tempat kamu menulis. Di aplikasi ini profil: nama, NRP, prodi, departemen, dan Dosen Wali."),
-        ("Lembar merah muda", f'<path d="M12 34H68V24H84V62H12Z" fill="{P}"/><path d="M26 34V48H70V62" fill="none" stroke="{C}" stroke-width="12"/>', "Formulir berikutnya. Tulisan yang sama muncul tanpa ditulis lagi."),
-        ("Lembar biru", f'<path d="M28 62H84V44H90V91H28Z" fill="{B}"/><path d="M70 62V76.5H35" fill="none" stroke="{C}" stroke-width="12"/>', "Formulir terakhir dari tumpukan. Jumlahnya boleh tiga, boleh tiga puluh."),
+        ("Sertifikat", f'<path d="M18 10c0-4 2-6 6-6h48c4 0 6 2 6 6v50H18z" fill="{P}"/>', "Yang kamu punya. Satu berkas PDF atau foto dari setiap kegiatan."),
+        ("Map", f'<path d="M4 56c0-5 3-7 7-7h74c4 0 7 2 7 7v28c0 5-3 8-8 8H12c-5 0-8-3-8-8z" fill="{G}"/>', "Tempat menaruhnya, sekaligus area taruh berkas di layar pertama."),
+        ("Huruf S", stroke(s_path, I, 12), "Isian yang ditulis sekali. Goresannya mulai di sertifikat dan selesai di map."),
     ]
-    parts = "".join(f"<li>{s(d)}<div><h3>{n}</h3><p>{t}</p></div></li>" for n, d, t in parts)
+    parts = "".join(f"<li>{s(d)}<h3>{n}</h3><p>{t}</p></li>" for n, d, t in parts)
+    rows = "".join(f'<tr><td><i style="background:{h}"></i> {n}</td><td>{h}</td><td>{r}</td></tr>' for n, h, r in [
+        ("Tinta", I, "Huruf S, teks, tombol utama, footer"), ("Hijau map", G, "Map, tombol di latar gelap"), ("Hijau dalam", D, "Sisi belakang map"), ("Merah muda", P, "Sertifikat, dan latar halaman utama versi pucatnya")])
     return f"""<!doctype html>
 <html lang="id">
 <head>
@@ -39,76 +41,68 @@ def page(mark):
 <title>Cerita logo Skemify</title>
 <link rel="icon" href="../../public/favicon.svg">
 <style>
-@font-face {{ font-family: Archivo; src: url(../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2); font-weight: 100 900; font-stretch: 62% 125%; }}
+@font-face {{ font-family: Gabarito; src: url(../../node_modules/@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2); font-weight: 400 900; }}
 @font-face {{ font-family: Hanken; src: url(../../node_modules/@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2); font-weight: 100 900; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-body {{ font: 17px/1.6 Hanken, system-ui, sans-serif; color: {C}; background: #fff; }}
-section {{ --next: #fff; position: relative; padding: clamp(56px, 8vw, 120px) max(clamp(20px, 5vw, 96px), calc(50vw - 840px)); }}
-section::after {{ content: ""; position: absolute; inset: auto 0 0; max-width: none; height: 7px; background: radial-gradient(circle at 8px 7px, var(--next) 4.5px, transparent 5px) 0 0 / 16px 7px repeat-x; }}
-section:last-of-type::after {{ display: none; }}
-h1, h2, h3 {{ font-family: Archivo, sans-serif; font-stretch: 108%; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }}
-h1 {{ font-size: clamp(36px, 5vw, 80px); font-weight: 800; max-width: 17ch; }}
-h2 {{ font-size: clamp(28px, 3vw, 46px); font-weight: 800; max-width: 22ch; margin-bottom: 20px; }}
-h3 {{ font-size: 19px; font-weight: 750; margin: 14px 0 6px; }}
+body {{ font: 18px/1.6 Hanken, system-ui, sans-serif; color: {I}; background: #fff; }}
+section {{ padding: clamp(56px, 7vw, 116px) max(clamp(20px, 5vw, 96px), calc(50vw - 840px)); }}
+h1, h2, h3 {{ font-family: Gabarito, sans-serif; line-height: 1.06; letter-spacing: -.015em; text-wrap: balance; }}
+h1 {{ font-size: clamp(40px, 5.6vw, 92px); font-weight: 800; }}
+h2 {{ max-width: 20em; margin-bottom: 20px; font-size: clamp(30px, 3.4vw, 54px); font-weight: 800; }}
+h3 {{ margin: 16px 0 4px; font-size: 23px; }}
 p {{ max-width: 66ch; }} p + p {{ margin-top: 12px; }}
 ul {{ list-style: none; }}
-.carbon {{ background: {C}; color: #fff; --next: #fff; }}
-.pink {{ background: #F9D3DD; }} .yellow {{ background: #FFE98F; }} .blue {{ background: #D3E7F7; }}
-.open {{ display: grid; grid-template-columns: 1fr minmax(220px, 420px); gap: 48px; align-items: center; }}
-.dirs {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 40px 32px; margin-top: 36px; }}
-.dirs svg {{ width: 132px; }} .dirs p {{ font-size: 15.5px; }}
-.parts {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }}
-.parts li {{ display: flex; gap: 20px; }} .parts svg {{ width: 110px; flex: none; }} .parts h3 {{ margin-top: 0; }}
-.build {{ display: grid; grid-template-columns: minmax(260px, 520px) 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }}
-.sizes {{ display: flex; flex-wrap: wrap; align-items: end; gap: 32px; margin: 28px 0; }} figcaption {{ font-size: 14px; margin-top: 8px; }}
-.forms {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }}
-.forms div {{ min-height: 190px; display: grid; place-items: center; padding: 28px; }} .forms img {{ height: 72px; max-width: 100%; }}
-table {{ border-collapse: collapse; width: 100%; max-width: 900px; margin: 0; }} td, th {{ border: 1px solid {C}; padding: 10px 14px; text-align: left; vertical-align: top; }}
-i {{ display: inline-block; width: 40px; height: 22px; border: 1px solid {C}; vertical-align: middle; }}
-@media (max-width: 760px) {{ .open, .build {{ grid-template-columns: 1fr; }} .open svg {{ width: 200px; }} }}
+.pink {{ background: #FFE1EC; }} .green {{ background: #D5F3E1; }} .blue {{ background: {B}; }} .yellow {{ background: {Y}; }} .ink {{ background: {I}; color: #fff; }}
+.two {{ display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 110px); align-items: center; }}
+.two > p {{ align-self: start; margin-top: 0; }}
+.open {{ grid-template-columns: 1.5fr 1fr; }}
+.row {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 36px 32px; margin-top: 34px; }}
+.row svg {{ width: 150px; }} .row p {{ font-size: 16.5px; }}
+.sizes {{ display: flex; flex-wrap: wrap; align-items: end; gap: 36px; margin-top: 34px; }} figcaption {{ margin-top: 8px; font-size: 15px; }}
+.forms {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 30px; }}
+.forms div {{ display: grid; min-height: 210px; place-items: center; padding: 28px; border-radius: 14px; }} .forms img {{ height: 66px; max-width: 100%; }}
+table {{ width: 100%; border-collapse: collapse; }} td, th {{ padding: 13px 16px 13px 0; border-top: 1.5px solid currentColor; text-align: left; vertical-align: top; }}
+i {{ display: inline-block; width: 44px; height: 26px; margin-right: 8px; border-radius: 4px; outline: 1px solid #ffffff66; vertical-align: middle; }}
+@media (max-width: 760px) {{ .two {{ grid-template-columns: 1fr; }} .open svg {{ width: 210px; }} td, th {{ padding-right: 10px; }} }}
 </style>
 </head>
 <body>
-<section class="carbon"><div class="open"><div><h1>Tiga lembar formulir dan satu huruf S yang menembus ketiganya.</h1></div>{s(mark())}</div></section>
+<section class="pink"><div class="two open"><h1>Huruf S yang ditulis di atas sertifikat dan map.</h1>{s(mark())}</div></section>
 
-<section style="--next:#F9D3DD"><h2>Orang ragu karena tidak tahu alat ini mengerjakan apa</h2>
-<div><p>Kata "SKEM" hanya dikenal di PENS, dan alat pembuat dokumen biasanya memakai gambar kertas atau centang. Mahasiswa yang melihatnya masih harus menebak: ini tempat mengunggah, mencari, atau mengisi?</p>
-<p>Logonya harus menunjukkan satu hal yang dikerjakan Skemify, yaitu identitas ditulis sekali lalu masuk ke semua formulir. Logonya juga harus terbaca di tab browser dan di latar gelap maupun terang.</p></div></section>
+<section><h2>Namanya asing, jadi gambarnya harus menjelaskan</h2>
+<div class="two"><p>SKEM hanya dikenal di PENS. Alat dokumen lain memakai kertas atau centang, sehingga orang masih menebak apakah mereka harus mengunggah, mencari, atau mengetik.</p>
+<p>Logonya perlu menunjukkan satu gerakan: sertifikat masuk ke map, lalu isinya tertulis. Logo itu juga harus terbaca di tab browser, di latar terang, dan di latar gelap.</p></div></section>
 
-<section class="pink" style="--next:#fff"><h2>Bahannya kertas rangkap</h2>
-<div><p><strong>Kertas rangkap berkarbon</strong> dipakai di nota dan formulir berlapis. Tulisan di lembar pertama tembus ke lembar di bawahnya. Warna lembarnya berbeda supaya mudah dipisah.</p>
-<p><strong>Tabel formulir SKEM</strong> memberi bentuk hurufnya: batang lurus, sudut siku, tebal yang sama dengan garis kotak.</p></div></section>
+<section class="green"><h2>Bahannya ada di tas setiap mahasiswa</h2>
+<div class="two"><p><strong>Stopmap</strong>, map kertas berwarna yang dipakai untuk menyerahkan berkas di loket kampus. Warnanya membantu memisahkan urusan, dan labelnya memuat nama pemilik.</p>
+<p><strong>Sertifikat</strong>, kertas yang menyembul dari map itu. <strong>Tulisan tangan</strong>, nama dan NRP yang selama ini ditulis berulang di setiap formulir.</p></div></section>
 
-<section style="--next:#FFE98F"><h2>Setiap lembar punya tugas</h2><ul class="parts">{parts}</ul></section>
+<section><h2>Tiga bagian, tiga tugas</h2><ul class="row">{parts}</ul></section>
 
-<section class="yellow" style="--next:#fff"><h2>Arah yang dicoba</h2><ul class="dirs">{dirs}</ul></section>
+<section style="background:#F1F6F3"><h2>Arah yang dicoba</h2><ul class="row">{dirs}</ul></section>
 
-<section style="--next:#D3E7F7"><h2>Bentuknya bekerja di dalam produk</h2>
-<div><p>Lembar bertangga yang sama muncul di layar pertama. Nama yang diketik di lembar putih langsung tembus ke lembar berwarna di bawahnya, dan tersimpan sebagai profil.</p>
-<p>Setiap bagian halaman depan adalah lembar berikutnya, dipisah tepi perforasi. Hitungan formulir digambar dengan lembar kecil, satu untuk setiap formulir.</p></div></section>
+<section><h2>Mapnya bekerja di dalam aplikasi</h2>
+<div class="two"><p>Map hijau di logo sama dengan area taruh berkas di layar pertama. Sertifikat menyembul di atasnya, dan identitas ditulis di labelnya.</p>
+<p>Setiap kegiatan menjadi map dengan warna kategorinya. Di halaman Progres map itu ditumpuk, dan tebalnya sama dengan nilai SKEM.</p></div></section>
 
-<section class="blue" style="--next:#fff"><div class="build">{s(mark() + grid)}<div><h2>Konstruksi</h2>
-<p>Kisi 96 satuan dengan jarak 8. Lembar atas dan bawah selebar 62, lembar tengah 72 supaya huruf S selalu berada di atas kertas. Karena itu S tetap utuh di latar gelap. Batangnya setebal 12, dan setiap batang berada di satu lembar.</p>
-<p>Seluruh tanda simetris putar terhadap titik tengah, jadi tidak perlu digeser secara optik ketika ditaruh di tengah ikon.</p>
-<p>Untuk 24 px ke bawah ada gambar terpisah: batangnya 15, lembarnya lebih besar, dan ruang tepinya dipangkas.</p></div></div></section>
+<section class="blue"><div class="two">{s(mark() + grid)}<div><h2>Konstruksi</h2>
+<p>Kisi 96 satuan dengan jarak 8. Map selebar 88, sertifikat 60, dan huruf S 47 sudah termasuk tebal garisnya. Garis S setebal 12.</p>
+<p>Huruf S selalu berada di atas kertas atau map, sehingga tetap utuh di latar gelap. Tepi map jatuh di 49, satu satuan di bawah tengah, supaya lengkung tengah S melewatinya.</p>
+<p>Untuk 24 px ke bawah ada gambar terpisah: sisi belakang map dibuang, garis S menjadi 15, dan ruang tepinya dipangkas.</p></div></div></section>
 
-<section style="--next:{C}"><h2>Bentuk dan ukuran</h2>
-<div class="forms"><div style="border:1px solid #d5d8e6"><img src="lockup.svg" alt="Lockup di latar terang"></div><div style="background:{C}"><img src="lockup-dark.svg" alt="Lockup di latar gelap"></div><div style="background:#F9D3DD"><img src="mark-mono.svg" alt="Satu warna"></div><div style="background:#D3E7F7"><img src="icon.svg" alt="Ikon aplikasi" style="height:120px"></div></div>
+<section><h2>Bentuk dan ukuran</h2>
+<div class="forms"><div style="background:#F1F6F3"><img src="lockup.svg" alt="Lockup di latar terang"></div><div style="background:{I}"><img src="lockup-dark.svg" alt="Lockup di latar gelap"></div><div style="background:{Y}"><img src="mark-mono.svg" alt="Satu warna"></div><div style="background:{D}"><img src="mark-mono-white.svg" alt="Satu warna putih"></div><div style="background:#FFE1EC"><img src="icon.svg" alt="Ikon aplikasi" style="height:120px;border-radius:26px"></div></div>
 <div class="sizes">{sizes}</div></section>
 
-<section class="carbon"><h2>Warna dan huruf</h2>
-<table style="background:#fff;color:{C}"><tr><th>Nama</th><th>Hex</th><th>Peran</th></tr>
-<tr><td><i style="background:{C}"></i> Karbon</td><td>{C}</td><td>Huruf S, teks, latar gelap</td></tr>
-<tr><td><i style="background:{Y}"></i> Kuning</td><td>{Y}</td><td>Lembar pertama, tombol utama</td></tr>
-<tr><td><i style="background:{P}"></i> Merah muda</td><td>{P}</td><td>Lembar kedua</td></tr>
-<tr><td><i style="background:{B}"></i> Biru</td><td>{B}</td><td>Lembar ketiga</td></tr></table>
-<p style="margin-top:24px;margin-left:0">Nama ditulis dengan Archivo 800, lebar 108%. Contoh: "Tulis sekali, tembus ke semua formulir."</p></section>
+<section class="ink"><h2>Warna dan huruf</h2>
+<div class="two"><table><tr><th>Nama</th><th>Hex</th><th>Peran</th></tr>{rows}</table>
+<div><p style="font:800 clamp(30px,3vw,48px)/1.1 Gabarito">Sertifikat masuk, formulir SKEM jadi.</p><p style="margin-top:16px">Nama dan judul memakai Gabarito 800. Isi memakai Hanken Grotesk. Kalam hanya untuk identitas yang ditulis di label map.</p></div></div></section>
 
 <section><h2>Aturan</h2>
 <table><tr><td>Ruang kosong</td><td>Seperempat tinggi tanda di semua sisi</td></tr>
 <tr><td>Ukuran minimum</td><td>Tanda 16 px dengan versi kecil, lockup setinggi 24 px</td></tr>
-<tr><td>Latar</td><td>Karbon, putih, atau lembar pucat. Di atas foto, pakai versi satu warna</td></tr>
-<tr><td>Yang dihindari</td><td>Mengganti urutan warna lembar, meluruskan tangga, memberi bayangan, membulatkan sudut, menaruh logo PENS di dalam lockup yang sama</td></tr></table></section>
+<tr><td>Latar</td><td>Putih, tinta, atau warna pucat. Di atas hijau atau foto, pakai versi satu warna</td></tr>
+<tr><td>Yang dihindari</td><td>Mengganti warna map, memberi bayangan atau garis tepi, memisahkan S dari mapnya, menaruh logo PENS di lockup yang sama</td></tr></table></section>
 </body>
 </html>
 """

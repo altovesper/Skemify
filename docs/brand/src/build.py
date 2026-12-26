@@ -1,5 +1,4 @@
 """Rebuild every Skemify logo file. Run: python docs/brand/src/build.py (needs fonttools, brotli, pillow, Chrome)."""
-import re
 from pathlib import Path
 
 from draw import outline, png, svg
@@ -7,36 +6,45 @@ from draw import outline, png, svg
 HERE = Path(__file__).resolve().parent
 BRAND, ROOT = HERE.parent, HERE.parents[2]
 PUBLIC = ROOT / "public"
-FONT = ROOT / "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"
+FONT = ROOT / "node_modules/@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2"
 
-CARBON, YELLOW, PINK, BLUE, WHITE = "#1C1F4A", "#FFDD55", "#F7A9BE", "#9CC9EE", "#FFFFFF"
+INK, GREEN, DARK, PINK, WHITE = "#12281C", "#2FC177", "#159A57", "#FFD0E0", "#FFFFFF"
 
-# 96 unit grid, point symmetric around (48, 48). Each bar of the S sits on its own sheet, and the S never leaves the paper,
-# so it stays whole on dark grounds.
-SHEETS = [("M28 44H90V91H28Z", BLUE), ("M12 24H84V62H12Z", PINK), ("M6 5H68V34H6Z", YELLOW)]
-S_PATH = "M61 19.5H26V48H70V76.5H35"
+# 96 unit grid. The S never leaves the certificate and the folder, so it stays whole on any ground.
+BACK = "M4 40c0-5 3-8 8-8h72c5 0 8 3 8 8v40H4z"
+CERT = "M18 10c0-4 2-6 6-6h48c4 0 6 2 6 6v50H18z"
+FRONT = "M4 56c0-5 3-7 7-7h74c4 0 7 2 7 7v28c0 5-3 8-8 8H12c-5 0-8-3-8-8z"
+S_PATH = "M65 25c-3-7-9-10-17-10-10 0-17 5-17 14 0 10 8 13 17 16.500S65 53 65 63.500C65 73 58 79 48 79c-9 0-15-4-18-11"
 S_WIDTH = 12
-SMALL_SHEETS = [("M26 44H94V95H26Z", BLUE), ("M8 22H88V63H8Z", PINK), ("M2 1H70V33H2Z", YELLOW)]
-SMALL_S = "M62 17H24V48H72V79H34"
+
+# 24 px and below: no back flap, thicker S, less margin.
+SMALL_CERT = "M12 6c0-4 2-6 6-6h60c4 0 6 2 6 6v54H12z"
+SMALL_FRONT = "M0 52c0-5 3-7 7-7h82c4 0 7 2 7 7v34c0 6-4 10-10 10H10C4 96 0 92 0 86z"
+SMALL_S = "M68 26c-3-8-10-12-20-12-11 0-19 6-19 16 0 11 9 14.500 19 17.500s20 7 20 18.500C68 76 60 82 48 82c-10 0-17-4-20-12"
 
 
-def mark(small=False, ink=CARBON, mono=None):
-    sheets, s, w = (SMALL_SHEETS, SMALL_S, 15) if small else (SHEETS, S_PATH, S_WIDTH)
+def stroke(d, colour, width):
+    return f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}"/>'
+
+
+def mark(small=False, mono=None, uid="m"):
     if mono:
-        # one colour: the sheets become outlines, the S stays solid
-        lines = "".join(f'<path d="{d}" fill="none" stroke="{mono}" stroke-width="2.5"/>' for d in
-                        ("M6 5H68V34H6Z", "M68 24H84V62H12V34", "M84 44H90V91H28V62"))
-        return lines + f'<path d="{s}" fill="none" stroke="{mono}" stroke-width="{w}"/>'
-    return "".join(f'<path d="{d}" fill="{c}"/>' for d, c in sheets) + f'<path d="{s}" fill="none" stroke="{ink}" stroke-width="{w}"/>'
+        # one colour: the S is cut out of the paper and the folder, a gap keeps the two apart
+        return (f'<mask id="{uid}"><path d="M0 0H96V96H0z" fill="#fff"/>{stroke(S_PATH, "#000", S_WIDTH)}</mask>'
+                f'<g mask="url(#{uid})" fill="{mono}"><path d="M18 10c0-4 2-6 6-6h48c4 0 6 2 6 6v35H18z"/>'
+                f'<path d="M4 40c0-5 3-8 8-8h2v13H4zM82 32h2c5 0 8 3 8 8v5H82z"/><path d="{FRONT}"/></g>')
+    if small:
+        return f'<path d="{SMALL_CERT}" fill="{PINK}"/><path d="{SMALL_FRONT}" fill="{GREEN}"/>{stroke(SMALL_S, INK, 15)}'
+    return f'<path d="{BACK}" fill="{DARK}"/><path d="{CERT}" fill="{PINK}"/><path d="{FRONT}" fill="{GREEN}"/>{stroke(S_PATH, INK, S_WIDTH)}'
 
 
-def lockup(text_color):
-    d, width = outline(FONT, {"wght": 800, "wdth": 108}, "Skemify", 66, -0.02)
-    return svg(112 + width + 4, 96, f'<g>{mark()}</g><path transform="translate(108 71)" d="{d}" fill="{text_color}"/>', "Skemify")
+def lockup(colour):
+    d, width = outline(FONT, {"wght": 800}, "Skemify", 70, -0.01)
+    return svg(114 + width + 4, 96, f'<g>{mark()}</g><path transform="translate(110 72)" d="{d}" fill="{colour}"/>', "Skemify")
 
 
 def icon():
-    return svg(512, 512, f'<rect width="512" height="512" fill="{CARBON}"/><g transform="translate(76 76) scale(3.75)">{mark()}</g>', "Skemify")
+    return svg(512, 512, f'<rect width="512" height="512" fill="{WHITE}"/><g transform="translate(76 76) scale(3.75)">{mark()}</g>', "Skemify")
 
 
 def write(name, text, folder=BRAND):
@@ -44,19 +52,18 @@ def write(name, text, folder=BRAND):
 
 
 def main():
+    from page import page
     write("mark.svg", svg(96, 96, mark(), "Skemify"))
-    write("mark-mono.svg", svg(96, 96, mark(mono=CARBON), "Skemify"))
+    write("mark-mono.svg", svg(96, 96, mark(mono=INK), "Skemify"))
     write("mark-mono-white.svg", svg(96, 96, mark(mono=WHITE), "Skemify"))
-    write("lockup.svg", lockup(CARBON))
+    write("lockup.svg", lockup(INK))
     write("lockup-dark.svg", lockup(WHITE))
     write("icon.svg", icon())
     write("favicon.svg", svg(96, 96, mark(small=True), "Skemify"), PUBLIC)
     png(PUBLIC / "favicon.svg", PUBLIC / "favicon.png", 64, 64)
     png(BRAND / "icon.svg", PUBLIC / "app-icon.png", 512, 512)
     png(BRAND / "mark.svg", ROOT / "docs/logo.png", 480, 480)
-    from page import page
-    html = page(mark)
-    write("index.html", re.sub(r"\n\s+\n", "\n\n", html))
+    write("index.html", page(mark, stroke, S_PATH))
     print("ok")
 
 
