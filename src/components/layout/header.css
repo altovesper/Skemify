@@ -1,0 +1,35 @@
+/* The pages are folder tabs: the open one runs into the page below it. */
+.hd { position: relative; z-index: 20; display: flex; flex-shrink: 0; align-items: center; gap: 0 clamp(14px, 1.6vw, 28px); height: 68px; padding: 0 clamp(14px, 1.7vw, 28px); background: #fff; }
+.hd.is-wide { padding: 0 var(--side); }
+.hd-brand { display: flex; align-items: center; gap: 11px; font: 800 29px/1 var(--font-display); letter-spacing: -0.02em; }
+.hd nav { display: flex; align-self: flex-end; margin-left: clamp(0px, 2vw, 34px); }
+.hd nav button { position: relative; height: 50px; padding: 0 clamp(14px, 1.6vw, 26px); border-radius: 13px 13px 0 0; font-size: 17px; font-weight: 650; white-space: nowrap; }
+.hd nav button:hover:not([aria-current]) { text-decoration: underline; text-decoration-thickness: 2px; }
+.hd nav [aria-current] { background: var(--ground); font-weight: 750; }
+.hd nav [aria-current]::before, .hd nav [aria-current]::after { content: ''; position: absolute; bottom: 0; width: 13px; height: 13px; }
+.hd nav [aria-current]::before { right: 100%; background: radial-gradient(circle at 0 0, transparent 12.5px, var(--ground) 13px); }
+.hd nav [aria-current]::after { left: 100%; background: radial-gradient(circle at 100% 0, transparent 12.5px, var(--ground) 13px); }
+.hd-meter { display: flex; margin-left: auto; align-items: center; gap: 12px; min-height: 44px; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hd-meter b { font-size: 18px; }
+.hd-bar { display: flex; width: clamp(80px, 11vw, 190px); height: 16px; overflow: hidden; border-radius: 4px; background: #dfe8e2; }
+.hd-bar i { border-right: 1.5px solid #fff; }
+.hd-meter:hover span:last-child { text-decoration: underline; }
+.hd-data { position: relative; }
+.hd-data summary { display: flex; align-items: center; gap: 5px; min-height: 44px; list-style: none; font-size: 17px; font-weight: 650; }
+.hd-data summary::-webkit-details-marker { display: none; }
+.hd-data > div { position: absolute; right: 0; top: 52px; width: 316px; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 2px var(--ink); }
+.hd-data p { padding: 6px 10px 10px; font-size: 15px; line-height: 1.4; }
+.hd-data hr { margin: 6px 10px; border-color: var(--line); }
+.hd-data :is(a, div button) { display: flex; width: 100%; min-height: 44px; align-items: center; gap: 12px; padding: 0 10px; border-radius: 8px; font-size: 16px; font-weight: 600; }
+.hd-data :is(a, div button):hover { background: var(--soft); }
+
+@media (max-width: 900px) { .hd-bar { display: none; } }
+@media (max-width: 760px) {
+  .hd, .hd.is-wide { flex-wrap: wrap; height: auto; padding: 8px 16px 0; }
+  .hd-brand { font-size: 25px; }
+  .hd-brand svg { width: 34px; }
+  .hd-meter { font-size: 15px; }
+  .hd-meter b { font-size: 16px; }
+  .hd nav { order: 5; width: 100%; margin: 6px 0 0; }
+  .hd nav button { flex: 1; height: 46px; padding: 0 4px; }
+}

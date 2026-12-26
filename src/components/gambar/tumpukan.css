@@ -1,0 +1,18 @@
+.tp { display: grid; grid-template-columns: 46px minmax(0, 1fr); height: var(--tp-h, 460px); padding-top: 78px; box-sizing: content-box; }
+.tp-ruler { position: relative; border-right: 3px solid var(--ink); }
+.tp-ruler span { position: absolute; right: 12px; transform: translateY(50%); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tp-ruler span::after { content: ''; position: absolute; right: -12px; top: 50%; width: 8px; height: 2px; background: var(--ink); }
+.tp-ruler .is-goal { font-weight: 800; font-size: 19px; }
+.tp-area { position: relative; border-bottom: 3px solid var(--ink); }
+.tp-goal { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--ink); }
+.tp-goal svg { position: absolute; bottom: 2px; left: 50%; width: 118px; height: auto; transform: translateX(-50%); }
+.tp-stack { position: absolute; inset: 0 6% 0 6%; display: flex; flex-direction: column-reverse; }
+.tp-lapis { position: relative; display: flex; flex-shrink: 0; align-items: center; gap: 10px; width: 100%; padding: 0 16px 0 20px; transform: translateX(var(--x)); background: var(--c); border: 0 solid var(--d); border-left-width: 9px; border-radius: 5px; color: var(--ink); font-size: 15.5px; text-align: left; box-shadow: inset 0 -1.5px 0 var(--d); overflow: hidden; }
+.tp-lapis b { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.tp-lapis i { font-style: normal; font-weight: 750; font-variant-numeric: tabular-nums; }
+.tp-lapis.is-tunggu { background: repeating-linear-gradient(-55deg, var(--c) 0 9px, color-mix(in srgb, var(--c) 62%, #fff) 9px 18px); }
+.tp-lapis.is-tunggu b, .tp-lapis.is-tunggu i { background: color-mix(in srgb, var(--c) 45%, #fff); padding: 0 7px; border-radius: 4px; flex: 0 1 auto; }
+.tp-lapis.is-tunggu i { margin-left: auto; }
+.tp-lapis.is-kosong { background: rgb(255 255 255 / 0.55); border: 2px dashed #8b9f93; box-shadow: none; }
+button.tp-lapis { cursor: pointer; transition: transform 160ms; }
+button.tp-lapis:hover { transform: translateX(calc(var(--x) + 10px)); }

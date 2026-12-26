@@ -1,136 +1,139 @@
-import { useRef } from 'react';
-import { BRAND } from '@/domain/brand';
-import { importFiles } from '@/state/commands';
-import { actions } from '@/state/store';
-import { CatalogGrid, DropArea } from '@/components/editor/Picker';
-import { CreditFooter } from '@/components/layout/ScriptaPromo';
-import { Icon, type IconName } from '@/components/ui/icons';
+import { useState } from 'react';
+import { LINK, TARGET_SKEM, getCatalog } from '@/domain/catalog';
+import { CONTOH } from '@/domain/contoh';
+import { nilaiOf } from '@/domain/nilai';
+import { fmtKredit } from '@/domain/progress';
+import { WAJIB, rupaOf } from '@/domain/rupa';
+import { actions, useStore } from '@/state/store';
+import { Footer } from '@/components/layout/Footer';
+import { Sertifikat } from '@/components/gambar/Sertifikat';
+import { Tumpukan, type Lapis } from '@/components/gambar/Tumpukan';
+import { GambarLangkah } from '@/components/gambar/Langkah';
+import { MapUtama, RakKegiatan } from './MapUtama';
+import './landing.css';
 
-/** Ilustrasi dekoratif: tumpukan formulir dengan kolom yang terisi dan maskot. */
-function HeroArt() {
-  const row = (label: string, value: string, hot = false) => (
-    <div className="flex items-center gap-2 border-t border-line px-2.5 py-1.5 text-[11px] first:border-t-0">
-      <span className="w-[72px] shrink-0 text-muted">{label}</span>
-      <span className={`min-w-0 truncate rounded-[2px] px-1 font-semibold ${hot ? 'bg-sun' : ''}`}>{value}</span>
-    </div>
-  );
+const REQUIRED: Lapis[] = WAJIB.map((id) => ({ id, kategori: id, kredit: getCatalog(id).kredit ?? 0, judul: rupaOf(id).pendek }));
+const REST = Math.round((TARGET_SKEM - REQUIRED.reduce((a, l) => a + l.kredit, 0)) * 1000) / 1000;
+
+const PILIHAN = [
+  { text: 'Peserta daring seminar kampus', id: 'pen-seminar', tingkat: 'Kampus', peran: 'Peserta Daring', kategori: 'penalaran' },
+  { text: 'Peserta luring seminar kampus', id: 'pen-seminar', tingkat: 'Kampus', peran: 'Peserta Luring', kategori: 'penalaran' },
+  { text: 'Anggota panitia tingkat kampus', id: 'org-panitia', tingkat: 'Kampus', peran: 'Anggota Panitia', kategori: 'organisasi' },
+  { text: 'Peserta luring seminar internasional', id: 'pen-seminar', tingkat: 'Internasional', peran: 'Peserta Luring', kategori: 'penalaran' },
+  { text: 'Anggota pengurus himpunan', id: 'org-pengurus', tingkat: 'Program Studi (Hima)', peran: 'Anggota Pengurus', kategori: 'organisasi' },
+].map((c) => ({ ...c, nilai: nilaiOf(c.id, c.tingkat, c.peran) ?? 0 }));
+
+/** The pile is always 3,0 high. What changes is how many folders it takes to get there. */
+function Hitung() {
+  const [i, setI] = useState(0);
+  const { nilai, kategori } = PILIHAN[i];
+  const n = Math.ceil(REST / nilai - 1e-9);
+  const total = REQUIRED.length + n;
+  const lapis = [...REQUIRED, ...Array.from({ length: n }, (_, k): Lapis => ({ id: `x${k}`, kategori, kredit: nilai, judul: PILIHAN[i].text }))];
   return (
-    <div className="relative mx-auto h-[400px] w-full max-w-[470px] select-none" aria-hidden="true">
-      <div className="absolute top-8 left-3 h-[290px] w-[290px] rotate-[-7deg] rounded-[4px] border-2 border-ink bg-sheet shadow-[5px_5px_0_var(--color-ink)]" />
-      <div className="absolute top-5 left-8 h-[290px] w-[290px] rotate-[-2.5deg] rounded-[4px] border-2 border-ink bg-white shadow-[5px_5px_0_var(--color-ink)]" />
-      <div className="animate-float absolute top-2 left-8 w-[300px] rotate-[3deg] rounded-[4px] border-2 border-ink bg-white shadow-[6px_6px_0_var(--color-ink)]">
-        <div className="flex items-center gap-2 border-b-2 border-ink bg-navy px-3 py-2 text-sheet">
-          <span className="font-display text-[12px] font-extrabold tracking-wide">FORMULIR KEGIATAN SKEM</span>
-        </div>
-        <div className="m-2.5 rounded-[2px] border border-line">
-          {row('Nama', 'Budi Santoso')}
-          {row('NRP', '3124500001')}
-          {row('Kegiatan', 'Webinar Keamanan Siber', true)}
-          {row('Tanggal', '12 Mei 2026', true)}
-          {row('Platform', 'Zoom Meeting', true)}
-          {row('Penyelenggara', 'HMIF', true)}
-        </div>
-        <p className="px-3 pb-2.5 text-[10.5px] font-semibold text-leaf">Terisi dari sertifikat</p>
+    <section className="ld-hitung">
+      <div>
+        <h2>Lulus butuh setumpuk formulir</h2>
+        <p className="ld-lead">Syaratnya {fmtKredit(TARGET_SKEM)} SKEM. Lima kegiatan wajib memberi {fmtKredit(TARGET_SKEM - REST)}, sisanya kamu kumpulkan sendiri, dan setiap kegiatan punya formulirnya sendiri. Yang paling sering kamu ikuti apa?</p>
+        <fieldset>
+          <legend className="sr-only">Kegiatan yang paling sering diikuti</legend>
+          {PILIHAN.map((c, k) => (
+            <label key={c.text}><input type="radio" name="pilihan" checked={k === i} onChange={() => setI(k)} /><span>{c.text}</span><b>{fmtKredit(c.nilai)}</b></label>
+          ))}
+        </fieldset>
+        <p className="ld-hasil" aria-live="polite"><b>{total} formulir</b><span>Nama, NRP, prodi, dan departemen diketik {total * 4} kali. Di Skemify cukup sekali, di label map.</span></p>
+        <p className="ld-src">Nilai dari Lampiran 2 <a className="link" href={LINK.pedoman} target="_blank" rel="noreferrer">Pedoman SKEM PENS</a>, 2 Juni 2026, program reguler.</p>
       </div>
+      <Tumpukan lapis={lapis} label={`Tumpukan ${total} map sampai 3,0 SKEM`} />
+    </section>
+  );
+}
 
-      <div className="absolute -top-1 right-0 grid size-[104px] rotate-[10deg] place-items-center rounded-full border-2 border-ink bg-sun text-center shadow-[3px_3px_0_var(--color-ink)]">
-        <span className="font-display text-[21px] leading-none font-extrabold">0,02<span className="block text-[11px] font-bold tracking-wide">SKEM</span></span>
-      </div>
-      <span className="absolute bottom-24 left-0 rotate-[-5deg] rounded-full border-2 border-ink bg-leaf-soft px-3 py-1 text-[12px] font-bold text-[#1c6a38] shadow-[2px_2px_0_var(--color-ink)]">PDF siap cetak</span>
-      <div className="animate-float-slow absolute right-[-6px] bottom-[-30px] grid size-[236px] place-items-center rounded-full border-2 border-ink bg-navy shadow-[5px_5px_0_var(--color-ink)]">
-        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" className="w-[158px] translate-x-1" />
-      </div>
+const C = CONTOH[0];
+const BARIS = [
+  { id: 'judul', kolom: 'Nama Kegiatan', isi: C.judul, y: 252, h: 54, w: 508, warna: '#ffd45e' },
+  { id: 'tanggal', kolom: 'Tanggal Kegiatan', isi: C.tanggal, y: 367, h: 31, w: 210, warna: '#ffb3cf' },
+  { id: 'tempat', kolom: 'Lokasi / Platform', isi: C.tempat, y: 398, h: 30, w: 222, warna: '#a6d2ff' },
+  { id: 'penyelenggara', kolom: 'Penyelenggara', isi: C.penyelenggara, y: 428, h: 31, w: 354, warna: '#a5e6c3' },
+];
+
+/** Same words, two papers: the marks carry the colour of the row they end up in. */
+function Terbaca() {
+  const profile = useStore((s) => s.profile);
+  const [on, setOn] = useState<string | null>(null);
+  const isi = (v: string) => (v.trim() ? <dd>{v}</dd> : <dd className="is-kosong">Dari label mapmu</dd>);
+  return (
+    <div className="tb" onPointerLeave={() => setOn(null)}>
+      <figure>
+        <figcaption>Yang kamu taruh</figcaption>
+        <div className="tb-cert">
+          <Sertifikat c={C} />
+          <svg viewBox="0 0 842 595" aria-hidden="true">
+            {BARIS.map((b) => <rect key={b.id} x="86" y={b.y} width={b.w} height={b.h} rx="6" fill={b.warna} opacity={on && on !== b.id ? 0.15 : 1} onPointerEnter={() => setOn(b.id)} />)}
+          </svg>
+        </div>
+      </figure>
+      <figure>
+        <figcaption>Yang kamu cetak</figcaption>
+        <dl>
+          <div><dt>Nama Lengkap</dt>{isi(profile.nama)}</div>
+          <div><dt>NRP</dt>{isi(profile.nrp)}</div>
+          {BARIS.map((b) => <div key={b.id} onPointerEnter={() => setOn(b.id)} className={on && on !== b.id ? 'is-dim' : ''}><dt>{b.kolom}</dt><dd><mark style={{ background: b.warna }}>{b.isi}</mark></dd></div>)}
+          <div><dt>Jenis Lampiran Bukti</dt><dd>Sertifikat</dd></div>
+        </dl>
+      </figure>
     </div>
   );
 }
 
-const STEPS: Array<{ icon: IconName; judul: string; isi: string }> = [
-  { icon: 'upload', judul: 'Jatuhkan sertifikat', isi: 'Satu atau puluhan sekaligus. Satu berkas menjadi satu formulir, terisi dari nama berkas dan teks di dalam PDF.' },
-  { icon: 'eye', judul: 'Cek di pratinjau', isi: 'Formulir resmi PENS tampil langsung dan berubah saat kamu mengetik. Yang kamu lihat adalah yang tercetak.' },
-  { icon: 'layers', judul: 'Cetak, minta TTD, ajukan', isi: 'ZIP berisi satu PDF per kegiatan, jadi dosen wali bisa memeriksa dan menyetujui satu per satu. Kalau mau cetak sekali jalan, PDF gabungan juga tersedia.' },
-];
+const LANGKAH = [
+  { id: 'taruh', judul: 'Taruh semuanya', isi: 'Sepuluh sertifikat jadi sepuluh formulir. Bukti tiap kegiatan langsung menempel di belakangnya.' },
+  { id: 'periksa', judul: 'Periksa isinya', isi: 'PDF resminya tampil di samping isian dan ikut berubah saat kamu mengetik.' },
+  { id: 'cetak', judul: 'Unduh dan minta tanda tangan', isi: 'Satu PDF gabungan untuk dicetak, atau ZIP berisi satu berkas per kegiatan.' },
+  { id: 'ajukan', judul: 'Ajukan, lalu pantau', isi: 'Salin isiannya ke sistem PENS, tandai yang disetujui, dan lihat tumpukanmu naik ke 3,0.' },
+] as const;
 
 export function Landing() {
-  const picker = useRef<HTMLInputElement>(null);
-
   return (
-    <div className="pb-4">
-      <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 pt-10 pb-12 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <h1 className="font-display text-[44px] leading-[1.02] font-extrabold tracking-tight sm:text-[60px]">
-            Sertifikat masuk,
-            <br />
-            <span className="relative inline-block">
-              <span className="absolute inset-x-[-6px] bottom-[3px] -z-0 h-[0.42em] -rotate-1 bg-sun" aria-hidden="true" />
-              <span className="relative">formulir jadi.</span>
-            </span>
-          </h1>
-          <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-ink/85">
-            Syarat lulusnya 3,0 SKEM, sementara satu kegiatan sering cuma bernilai 0,02 sampai 0,1. Artinya belasan sampai puluhan formulir yang isinya hampir sama, semuanya diketik ulang dan dicetak satu per satu.
-          </p>
-          <p className="mt-3 max-w-xl text-[17px] leading-relaxed text-ink/85">
-            <strong>{BRAND.name}</strong> membaca sertifikatmu, mengisi formulir resmi PENS, dan menyusunnya siap cetak. Kamu tinggal memeriksa, mencetak, lalu mengumpulkan tanda tangan sekali jalan.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <input ref={picker} type="file" multiple accept="application/pdf,image/*" hidden onChange={(e) => { void importFiles(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
-            <button type="button" onClick={() => picker.current?.click()} className="btn btn-primary px-5 py-3 text-[15px]">
-              <Icon name="upload" size={18} /> Mulai dari sertifikat
-            </button>
-            <button type="button" onClick={() => actions.setView('guide')} className="btn btn-outline px-5 py-3 text-[15px]">
-              Lihat info nilai SKEM
-            </button>
-          </div>
-          <p className="mt-3 text-[12.5px] text-muted">Tanpa akun dan tanpa unggah ke server. Semua berjalan di browsermu.</p>
-        </div>
-        <HeroArt />
+    <div className="ld">
+      <section className="ld-hero">
+        <MapUtama>
+          <h1>Sertifikat masuk, formulir SKEM jadi.</h1>
+          <p>Untuk mahasiswa PENS. Tanpa akun, dan berkasmu tidak keluar dari browser ini.</p>
+        </MapUtama>
+        <h2 className="ld-rak">Atau mulai dari kegiatannya</h2>
+        <RakKegiatan />
       </section>
 
-      <section className="border-y-2 border-ink bg-navy text-sheet">
-        <dl className="mx-auto grid max-w-6xl grid-cols-1 divide-sheet/20 px-5 sm:grid-cols-3 sm:divide-x">
-          {[
-            ['3,0', 'SKEM minimum untuk lulus'],
-            ['±60', 'formulir bila tiap kegiatan bernilai 0,05'],
-            ['1×', 'isi identitas, dipakai di semua formulir'],
-          ].map(([n, t]) => (
-            <div key={t} className="flex items-center gap-4 py-5 sm:px-6 sm:first:pl-0">
-              <dt className="font-display text-[40px] leading-none font-extrabold text-sun">{n}</dt>
-              <dd className="max-w-[16ch] text-[13.5px] leading-snug text-sheet/85">{t}</dd>
-            </div>
-          ))}
-        </dl>
+      <Hitung />
+
+      <section className="ld-baca">
+        <h2>Skemify membaca sertifikatmu, kamu tinggal memeriksa</h2>
+        <p className="ld-lead">Judul, tanggal, tempat, dan penyelenggara dipindahkan ke barisnya masing-masing. Kalau ada beberapa tanggal, kamu yang memilih.</p>
+        <Terbaca />
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-14">
-        <p className="font-mono text-[12px] tracking-widest text-muted uppercase">Cara kerja</p>
-        <h2 className="font-display text-[32px] leading-tight font-bold">Tiga langkah, bukan tiga puluh kali ketik</h2>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <li key={s.judul} className="relative rounded-[4px] border-2 border-ink bg-sheet p-5 shadow-[4px_4px_0_var(--color-ink)]">
-              <span className="absolute -top-4 left-4 grid size-8 place-items-center rounded-full border-2 border-ink bg-sun font-display text-[16px] font-extrabold">{i + 1}</span>
-              <Icon name={s.icon} size={26} className="mt-2 text-navy" />
-              <h3 className="mt-3 font-display text-[19px] font-bold">{s.judul}</h3>
-              <p className="mt-1 text-[14px] leading-relaxed text-muted">{s.isi}</p>
-            </li>
-          ))}
+      <section className="ld-jalan">
+        <h2>Dari map sampai disetujui</h2>
+        <ol>
+          {LANGKAH.map((l) => <li key={l.id}><GambarLangkah id={l.id} /><h3>{l.judul}</h3><p>{l.isi}</p></li>)}
         </ol>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-8 px-5 pb-12 lg:grid-cols-[1fr_1fr]">
+      <section className="ld-buat">
         <div>
-          <h2 className="font-display text-[26px] font-bold">Mulai sekarang</h2>
-          <p className="mb-4 mt-1 text-[14.5px] text-muted">Cukup jatuhkan sertifikat. Identitasmu diisi sekali saat formulir pertama terbuka.</p>
-          <DropArea big />
+          <h2>Semuanya terjadi di browsermu</h2>
+          <p className="ld-lead">Tidak ada server yang menerima sertifikat atau NRP-mu, dan tidak ada akun yang harus kamu buat.</p>
+          <button type="button" className="btn btn-utama" onClick={() => actions.setView('guide')}>Lihat nilai tiap kegiatan</button>
         </div>
-        <div>
-          <h2 className="font-display text-[26px] font-bold">Atau pilih jenis kegiatan</h2>
-          <p className="mb-4 mt-1 text-[14.5px] text-muted">PKKMB, OPP, LKMM, dan Mentoring sudah membawa nama dan nilai kreditnya.</p>
-          <CatalogGrid />
-        </div>
+        <dl>
+          <div><dt>pdf.js membaca</dt><dd>Lapisan teks sertifikat, lalu tanggal dan nama dicocokkan dengan pola kalimatnya.</dd></div>
+          <div><dt>pdf-lib menulis</dt><dd>Langsung ke PDF formulir resmi PENS. Pratinjau dan unduhan memakai berkas yang sama.</dd></div>
+          <div><dt>Browser menyimpan</dt><dd>Isian di penyimpanan lokal, berkas bukti di IndexedDB. Cadangannya satu berkas.</dd></div>
+          <div><dt>Yang tidak dibuat</dt><dd>Membaca sertifikat berupa foto, mengisi kolom Dosen Wali, dan mengirim pengajuan. Itu tetap tugasmu.</dd></div>
+        </dl>
       </section>
-
-      <div className="mx-auto max-w-6xl border-t border-line px-5 pt-5 pb-6">
-        <CreditFooter />
-      </div>
+      <Footer />
     </div>
   );
 }

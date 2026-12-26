@@ -1,6 +1,6 @@
 export const BRAND = {
   name: 'Skemify',
-  slogan: 'Sertifikat masuk, formulir jadi.',
+  slogan: 'Sertifikat masuk, formulir SKEM jadi.',
   pitch: 'Pengisi formulir SKEM PENS yang bekerja untukmu.',
 };
 

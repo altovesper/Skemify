@@ -4,7 +4,7 @@
 
 # Skemify
 
-**Sertifikat masuk, formulir jadi.**
+**Sertifikat masuk, formulir SKEM jadi.**
 
 Pengisi formulir SKEM PENS: isi identitas sekali, ekspor sebanyak yang kamu butuh.<br />
 Proyek [SCRIPTA Team](https://scripta.web.id).
@@ -30,7 +30,7 @@ Proyek [SCRIPTA Team](https://scripta.web.id).
 
 ## Masalah yang dihadapi
 
-Mahasiswa PENS wajib mengumpulkan minimal **3,0 SKEM** untuk lulus. Satu kegiatan sering hanya bernilai 0,02 sampai 0,1, jadi formulir yang harus diisi ada belasan sampai puluhan. Setiap formulir berisi data yang hampir sama, harus dilampiri sertifikat, lalu dicetak untuk ditandatangani Dosen Wali. Mengetik ulang semuanya satu per satu adalah bagian paling melelahkan.
+Mahasiswa PENS wajib mengumpulkan minimal **3,0 SKEM** untuk lulus. Satu kegiatan sering hanya bernilai 0,05 sampai 0,1, jadi formulir yang harus diisi ada belasan sampai puluhan. Setiap formulir berisi data yang hampir sama, harus dilampiri sertifikat, lalu dicetak untuk ditandatangani Dosen Wali. Mengetik ulang semuanya satu per satu adalah bagian paling melelahkan.
 
 Skemify menghapus pekerjaan berulang itu.
 
@@ -45,8 +45,8 @@ Skemify menghapus pekerjaan berulang itu.
 
 1. **Isi identitas sekali.** Nama, NRP, prodi, departemen, dan Dosen Wali tersimpan dan masuk ke semua formulir.
 2. **Jatuhkan sertifikat sekaligus.** Satu berkas menjadi satu formulir. Nama kegiatan, tanggal, penyelenggara, dan lokasi diisi dari nama berkas dan teks di dalam PDF.
-3. **Periksa di pratinjau.** Pratinjau memakai mesin yang sama dengan hasil unduhan, jadi apa yang kamu lihat adalah yang tercetak.
-4. **Ekspor.** ZIP berisi satu PDF per kegiatan, sehingga dosen wali bisa memeriksa dan menyetujui satu per satu dan setiap berkas bisa diunggah ke sistem pengajuan. PDF gabungan tetap tersedia untuk dicetak dan ditandatangani sekali jalan.
+3. **Periksa sambil melihat PDF-nya.** PDF resmi tampil di samping isian dan berubah saat kamu mengetik. Mesinnya sama dengan hasil unduhan, jadi yang kamu lihat adalah yang tercetak.
+4. **Unduh.** Satu PDF gabungan untuk dicetak dan ditandatangani sekali jalan, atau ZIP berisi satu PDF per kegiatan untuk diunggah ke sistem pengajuan.
 
 | Masalah | Jawaban di Skemify |
 |---|---|
@@ -69,17 +69,17 @@ Skemify menghapus pekerjaan berulang itu.
 | **Hitung nilai Komponen 3** | Pilih jenis kegiatan, tingkat, dan peran atau prestasi, nilai kredit terisi dari tabel Lampiran 2 pedoman (Internasional hingga 1,5). Dari sertifikat, tingkat dan peran ikut ditebak. |
 | **Formulir resmi** | Isian ditimpa langsung di PDF Formulir Kegiatan SKEM PENS (FM.MHS.PENGAJUANSKEM.2026, revisi 1), bukan hasil menggambar ulang. |
 | **Lampiran otomatis** | Sertifikat PDF atau gambar masuk ke halaman Lampiran Bukti Kegiatan, ukurannya disesuaikan. |
-| **Pratinjau langsung** | Berubah saat kamu mengetik. |
+| **PDF di samping isian** | Kolom yang belum terisi berwarna kuning, dan satu tombol membawa kursor ke sana. |
 | **Saran isian** | Penyelenggara, lokasi, dan jenis lampiran yang pernah dipakai muncul sebagai saran. |
-| **Progres SKEM** | Nilai disetujui dan menunggu, per komponen, menuju 3,0. |
+| **Progres SKEM** | Tumpukan map menuju 3,0. Tebal tiap map sama dengan nilainya, dan yang belum disetujui bergaris miring. |
 | **Batas 1 tahun** | Peringatan untuk kegiatan yang mendekati atau melewati batas pengajuan. Kegiatan sebelum 2 Juni 2026 dibebaskan sesuai ketentuan peralihan. |
 | **Status pengajuan** | Draf, Dicetak, Sudah TTD, Diajukan, Disetujui, Ditolak. |
-| **Info Nilai SKEM** | Tabel nilai lengkap per bidang dengan penyaring tingkat, sorotan kegiatan bernilai tinggi, simulasi berapa kegiatan yang dibutuhkan, definisi tingkat, alur, ketentuan, kesalahan umum, dan tanya jawab. |
+| **Info Nilai SKEM** | Pencarian 21 jenis kegiatan dengan tabel nilai per tingkat dan peran, kegiatan wajib, definisi tingkat, alur, ketentuan, kesalahan umum, dan tanya jawab. |
 | **Cadangan** | Ekspor dan pulihkan semua data sebagai satu berkas JSON. |
 
 ### Yang tidak dilakukan
 
-- Tidak memakai OCR atau AI. Hanya teks yang sudah ada di dalam PDF yang dibaca. Sertifikat berupa gambar tetap bisa dilampirkan, isiannya diketik manual.
+- Tidak memakai OCR. Hanya teks yang sudah ada di dalam PDF yang dibaca. Sertifikat berupa gambar tetap bisa dilampirkan, isiannya diketik manual.
 - Tidak mengirim data ke server mana pun. Semuanya berjalan di browser.
 - Tidak mengisi kolom Verifikasi (tanggal, keputusan, tanda tangan). Itu hak Dosen Wali.
 
@@ -89,11 +89,11 @@ Skemify menghapus pekerjaan berulang itu.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/readme/web-formulir.jpg" alt="Editor formulir dengan pratinjau PDF" /></td>
+    <td width="50%"><img src="docs/readme/web-formulir.jpg" alt="Ruang kerja Skemify: daftar kegiatan, isian, dan PDF resminya" /></td>
     <td width="50%"><img src="docs/readme/web-info-nilai.jpg" alt="Info Nilai SKEM" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Editor formulir dengan pratinjau PDF langsung</sub></td>
+    <td align="center"><sub>Isian di tengah, PDF resmi di samping ikut berubah</sub></td>
     <td align="center"><sub>Info Nilai: berapa nilai tiap kegiatan dan apa yang wajib</sub></td>
   </tr>
   <tr>
@@ -101,8 +101,8 @@ Skemify menghapus pekerjaan berulang itu.
     <td width="50%"><img src="docs/readme/web-beranda.jpg" alt="Beranda Skemify" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Progres per komponen dan status pengajuan</sub></td>
-    <td align="center"><sub>Beranda: tiga langkah dari sertifikat ke formulir</sub></td>
+    <td align="center"><sub>Tumpukan map menuju 3,0 SKEM</sub></td>
+    <td align="center"><sub>Halaman pertama: taruh sertifikat ke map</sub></td>
   </tr>
 </table>
 
@@ -126,7 +126,7 @@ Skemify menghapus pekerjaan berulang itu.
 | Lapisan | Pilihan | Alasan |
 |---|---|---|
 | Aplikasi | React 19, TypeScript strict, Vite | Situs statis, bisa di-hosting di mana saja |
-| Gaya | Tailwind CSS 4 | Keluarga visual SCRIPTA |
+| Gaya | Tailwind CSS 4 | Token warna dan huruf di satu berkas, tanpa pustaka komponen |
 | PDF | [pdf-lib](https://pdf-lib.js.org/) untuk mengisi, [pdf.js](https://mozilla.github.io/pdf.js/) untuk pratinjau dan membaca teks | Pratinjau dan hasil unduhan memakai mesin yang sama |
 | Berkas | `fflate` untuk ZIP, `idb-keyval` untuk IndexedDB | Bukti kegiatan tidak pernah meninggalkan browser |
 | State | Store ringan berbasis `useSyncExternalStore` | Tanpa pustaka state tambahan |

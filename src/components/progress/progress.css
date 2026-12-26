@@ -1,0 +1,49 @@
+.pg-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(32px, 6vw, 120px); padding: clamp(30px, 3vw, 56px) var(--side) clamp(44px, 4vw, 76px); background: var(--ground); --tp-h: clamp(430px, 36vw, 600px); }
+.pg h1 { font-size: clamp(42px, 4.7vw, 80px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
+.pg-say > p { max-width: 34em; margin-top: 16px; font-size: clamp(17.5px, 1.25vw, 20px); }
+.pg-angka { display: flex; gap: clamp(26px, 4vw, 70px); margin-top: 26px; }
+.pg-angka dt { display: flex; align-items: center; gap: 9px; font-size: 17px; }
+.pg-angka i { width: 26px; height: 16px; border-radius: 4px; background: #ff94bd; border-left: 5px solid #ee6a9c; }
+.pg-angka .lg-tunggu { background: repeating-linear-gradient(-55deg, #ff94bd 0 5px, #ffc6dc 5px 10px); }
+.pg-angka dd { font: 800 clamp(40px, 3.4vw, 58px) / 1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.pg-komp { margin-top: 26px; padding: 20px clamp(18px, 1.8vw, 30px) 24px; border-radius: 14px; background: #fff; }
+.pg-komp h2 { font-size: 22px; }
+.pg-komp p { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 6px; font-variant-numeric: tabular-nums; }
+.pg-komp p span { white-space: nowrap; }
+.pg-bar { height: 16px; overflow: hidden; border-radius: 4px; background: #dfe8e2; }
+.pg-bar i { display: block; height: 100%; transition: width 220ms; }
+.pg-say > .pg-tanpa { margin-top: 14px; font-size: 16.5px; font-weight: 650; }
+
+.pg-list { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 96px); padding: clamp(44px, 4.4vw, 80px) var(--side); }
+.pg-list h2 { margin-bottom: 14px; font-size: clamp(28px, 2.3vw, 38px); }
+.pg-list > div:first-child li button { display: grid; width: 100%; min-height: 74px; grid-template-columns: 44px minmax(0, 1fr) 120px 84px; align-items: center; gap: 18px; padding: 8px 14px; border-radius: 11px; text-align: left; line-height: 1.3; }
+.pg-list > div:first-child li button:hover { background: var(--soft); }
+.pg-list > div:first-child ul li + li { border-top: 1.5px solid var(--line); }
+.pg-list > div:first-child li b { display: block; overflow: hidden; font-size: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.pg-list small { font-size: 15px; }
+.pg-list small.is-lewat { color: var(--merah); font-weight: 650; }
+.pg-list small.is-dekat { font-weight: 650; }
+.pg-nl { font-size: 19px; font-weight: 750; text-align: right; font-variant-numeric: tabular-nums; }
+.pg-status { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.pg-status li { padding: 14px 16px 12px; border-radius: 11px; background: #d5f3e1; line-height: 1.2; }
+.pg-status li b { display: block; font: 800 38px/1 var(--font-display); }
+.pg-status .is-nol { background: var(--soft); }
+.pg-list h2.pg-h-batas { margin: 26px 0 8px; font-size: 24px; }
+.pg-batas button { display: grid; width: 100%; min-height: 62px; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 12px; padding: 6px 16px; border-radius: 10px; text-align: left; line-height: 1.3; }
+.pg-batas button:hover { background: var(--soft); }
+.pg-batas b { font: 750 20px/1 var(--font-display); }
+.pg-batas span { overflow: hidden; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+.pg-batas small { display: block; font-weight: 400; }
+.pg-resmi { margin-top: 18px; }
+.pg-empty { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); padding: 28px clamp(20px, 3vw, 44px); border-radius: 14px; background: #ffe6ef; }
+.pg-empty svg { width: 150px; flex-shrink: 0; }
+.pg-empty p { margin-bottom: 16px; font-size: 19px; }
+
+@media (max-width: 960px) { .pg-top, .pg-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .pg-list > div:first-child li button { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 4px; }
+  .pg-st { grid-column: 2; grid-row: 2; font-size: 15px; }
+  .pg-nl { grid-row: 1; grid-column: 3; }
+  .pg-list li svg { grid-row: 1 / 3; }
+  .pg-empty { flex-direction: column; align-items: flex-start; }
+}
