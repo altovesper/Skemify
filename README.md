@@ -45,7 +45,7 @@ Skemify menghapus pekerjaan berulang itu.
 
 1. **Isi identitas sekali.** Nama, NRP, prodi, departemen, dan Dosen Wali tersimpan dan masuk ke semua formulir.
 2. **Jatuhkan sertifikat sekaligus.** Satu berkas menjadi satu formulir. Nama kegiatan, tanggal, penyelenggara, dan lokasi diisi dari nama berkas dan teks di dalam PDF.
-3. **Periksa di pratinjau.** Pratinjau memakai mesin yang sama dengan hasil unduhan, jadi apa yang kamu lihat adalah yang tercetak.
+3. **Periksa di lembarnya.** Kamu mengetik langsung di formulir dengan susunan resmi. Tab Lihat PDF memakai mesin yang sama dengan hasil unduhan, jadi apa yang kamu lihat adalah yang tercetak.
 4. **Ekspor.** ZIP berisi satu PDF per kegiatan, sehingga dosen wali bisa memeriksa dan menyetujui satu per satu dan setiap berkas bisa diunggah ke sistem pengajuan. PDF gabungan tetap tersedia untuk dicetak dan ditandatangani sekali jalan.
 
 | Masalah | Jawaban di Skemify |
@@ -69,7 +69,7 @@ Skemify menghapus pekerjaan berulang itu.
 | **Hitung nilai Komponen 3** | Pilih jenis kegiatan, tingkat, dan peran atau prestasi, nilai kredit terisi dari tabel Lampiran 2 pedoman (Internasional hingga 1,5). Dari sertifikat, tingkat dan peran ikut ditebak. |
 | **Formulir resmi** | Isian ditimpa langsung di PDF Formulir Kegiatan SKEM PENS (FM.MHS.PENGAJUANSKEM.2026, revisi 1), bukan hasil menggambar ulang. |
 | **Lampiran otomatis** | Sertifikat PDF atau gambar masuk ke halaman Lampiran Bukti Kegiatan, ukurannya disesuaikan. |
-| **Pratinjau langsung** | Berubah saat kamu mengetik. |
+| **Isi di lembarnya** | Susunannya sama dengan formulir resmi. Baris yang belum terisi berwarna kuning, dan satu tombol membawa kursor ke sana. |
 | **Saran isian** | Penyelenggara, lokasi, dan jenis lampiran yang pernah dipakai muncul sebagai saran. |
 | **Progres SKEM** | Nilai disetujui dan menunggu, per komponen, menuju 3,0. |
 | **Batas 1 tahun** | Peringatan untuk kegiatan yang mendekati atau melewati batas pengajuan. Kegiatan sebelum 2 Juni 2026 dibebaskan sesuai ketentuan peralihan. |
@@ -79,7 +79,7 @@ Skemify menghapus pekerjaan berulang itu.
 
 ### Yang tidak dilakukan
 
-- Tidak memakai OCR atau AI. Hanya teks yang sudah ada di dalam PDF yang dibaca. Sertifikat berupa gambar tetap bisa dilampirkan, isiannya diketik manual.
+- Tidak memakai OCR. Hanya teks yang sudah ada di dalam PDF yang dibaca. Sertifikat berupa gambar tetap bisa dilampirkan, isiannya diketik manual.
 - Tidak mengirim data ke server mana pun. Semuanya berjalan di browser.
 - Tidak mengisi kolom Verifikasi (tanggal, keputusan, tanda tangan). Itu hak Dosen Wali.
 
@@ -89,11 +89,11 @@ Skemify menghapus pekerjaan berulang itu.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/readme/web-formulir.jpg" alt="Editor formulir dengan pratinjau PDF" /></td>
+    <td width="50%"><img src="docs/readme/web-formulir.jpg" alt="Ruang kerja Skemify dengan lembar formulir yang diisi" /></td>
     <td width="50%"><img src="docs/readme/web-info-nilai.jpg" alt="Info Nilai SKEM" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>Editor formulir dengan pratinjau PDF langsung</sub></td>
+    <td align="center"><sub>Isi langsung di lembar formulirnya, kolom kosong berwarna kuning</sub></td>
     <td align="center"><sub>Info Nilai: berapa nilai tiap kegiatan dan apa yang wajib</sub></td>
   </tr>
   <tr>
@@ -102,7 +102,7 @@ Skemify menghapus pekerjaan berulang itu.
   </tr>
   <tr>
     <td align="center"><sub>Progres per komponen dan status pengajuan</sub></td>
-    <td align="center"><sub>Beranda: tulis nama sekali, semua lembar terisi</sub></td>
+    <td align="center"><sub>Halaman pertama: taruh sertifikat atau langsung ketik</sub></td>
   </tr>
 </table>
 

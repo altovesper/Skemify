@@ -13,14 +13,16 @@
 
 Skemify melakukan satu hal: identitas ditulis sekali, lalu muncul di semua formulir. Benda yang sudah lama melakukan itu adalah **kertas rangkap berkarbon**: lembar putih di atas, lalu merah muda, kuning, hijau, biru. Tulis di lembar pertama, tembus ke semuanya.
 
+Bentuk kerjanya mengikuti itu: **formulirnya sendiri yang diisi**. Tidak ada panel isian di kiri dan salinannya di kanan. Halaman pertama dan ruang kerja memakai komponen lembar yang sama (`FormSheet`).
+
 | Lapisan | Wujud |
 |---|---|
 | Logo | Tiga lembar rangkap, satu huruf S yang menembus ketiganya |
-| Hero | Lembar karbon sebagai latar. Nama yang diketik di lembar putih muncul di lembar di bawahnya, dan benar-benar tersimpan sebagai profil |
+| Halaman pertama | Kiri: tempat menaruh sertifikat dan sembilan jenis kegiatan. Kanan: formulir yang identitasnya sudah bisa diketik |
+| Ruang kerja | Daftar formulir, lembar yang diisi, lalu bukti dan nilainya |
+| Belum terisi | Baris kuning. Lembar jadi putih semua saat selesai |
 | Data | Satu lembar kecil untuk satu formulir yang harus dibuat |
 | Bagian halaman | Tiap bagian adalah lembar berikutnya, dipisah tepi perforasi |
-| Panel | Kotak formulir resmi: label, titik dua, isian |
-| Gerak | Tekanan tulisan yang tembus dari lembar ke lembar |
 
 ## Token
 
@@ -33,34 +35,43 @@ Skemify melakukan satu hal: identitas ditulis sekali, lalu muncul di semua formu
 | Kuning | `#FFDD55` | Lembar 3 dan tombol utama |
 | Hijau | `#BFE3CB` | Lembar 4 |
 | Biru | `#BBD9F2` | Lembar 5 |
+| Meja | `#C9D3F3` | Latar halaman pertama dan ruang kerja |
+| Kolom kosong | `#FFEB9C` | Baris formulir yang belum terisi |
 
-Huruf: **Archivo** (lebar 112%, tebal) untuk judul, karena serumpun dengan huruf tebal di kepala formulir. **Hanken Grotesk** untuk isi. **Courier Prime** hanya untuk isian yang tembus, seperti ketikan mesin tik di atas karbon.
+Huruf: **Archivo** (lebar 112%, tebal) untuk judul, karena serumpun dengan huruf tebal di kepala formulir. **Hanken Grotesk** untuk isi. Isian formulir memakai Hanken Grotesk tebal berwarna tinta karbon, supaya yang diketik langsung beda dari yang tercetak.
 
 ## Susunan
 
 ```
-[ karbon, layar pertama ]
-  Judul            |  lembar putih: Nama, NRP (bisa diketik)
-  Jatuhkan sertif. |    lembar merah muda
-  Coba 3 contoh    |      lembar kuning ... ikut terisi
-[ putih ]   Mulai dari jenis kegiatan (9 tombol, langsung membuka formulir)
+[ meja, layar pertama ]
+  Judul, taruh sertifikat, jenis kegiatan  |  lembar formulir (bisa diketik)
 [ merah muda ] Berapa formulir? pilih nilai, lembarnya bertambah
 [ putih ]   Satu sertifikat, dari baris ke baris (bisa digeser)
-[ kuning ]  Yang berulang : yang menggantikannya
 [ hijau ]   Cara dibuat, yang sengaja tidak dibuat
 [ karbon ]  Ajakan, kolom tautan, SCRIPTA
+
+[ ruang kerja ]
+  daftar formulir | lembar: Isi / Lihat PDF | bukti (merah muda)
+  unduh semua     | tombol langkah berikut  | nilai (kuning), status (hijau)
 ```
 
-Teks rata kiri di satu garis tepi. Lebar lentur sampai 1680 px.
+Lebar lentur sampai 1680 px. Di ponsel, kolom ruang kerja menjadi empat tab bawah: Daftar, Isi, Bukti, PDF.
 
-## Kritik sebelum membangun
+## Aturan mengisi
 
-1. **Lima warna bisa jadi pelangi.** Warna hanya boleh muncul sebagai lembar kertas, tidak pernah sebagai hiasan atau warna ikon. Teks selalu karbon.
-2. **Draf pertama memberi angka I sampai IV di tiap bagian** meniru formulir. Dibuang: bagian landing bukan urutan.
-3. **Hero berisi demo saja** akan mengulang kesalahan lama. Diubah: kolom nama di hero adalah kolom profil sungguhan, dan area jatuhkan sertifikat ada di layar pertama.
-4. **Formulir tiruan bisa disangka dokumen resmi.** Di landing tidak ada logo PENS. Formulir resmi hanya muncul dari mesin PDF di aplikasi.
-5. **Efek kertas mudah berlebihan.** Tanpa kerutan, tanpa selotip, tanpa rotasi acak. Hanya perforasi dan geseran lembar.
+- Satu tombol selalu memegang langkah berikutnya: "Isi 2 yang kosong" membawa kursor ke baris kosong pertama, "Lampirkan bukti" bila tinggal bukti, "Unduh PDF" bila lengkap.
+- Enter pindah ke baris berikutnya.
+- Pilihan cepat hanya muncul selama barisnya kosong.
+- Kolom kosong tidak diberi garis merah. Belum diisi bukan kesalahan.
+
+## Kritik
+
+1. **Warna bisa jadi pelangi.** Warna hanya muncul sebagai lembar kertas. Teks selalu karbon.
+2. **Draf mesin cetak sebagai hero dibuang.** Mainannya menarik sekali lihat, tetapi mendorong formulirnya turun.
+3. **Panel isian lama berupa kotak, chip, dan garis merah di sekitar pratinjau kecil.** Mata harus bolak-balik. Diganti satu lembar.
+4. **Formulir tiruan bisa disangka dokumen resmi.** Lembar isian tidak memakai logo PENS. Yang resmi hanya PDF dari mesin aplikasi, di tab "Lihat PDF".
+5. **Efek kertas mudah berlebihan.** Tanpa kerutan, selotip, atau rotasi acak.
 
 ## Aturan layar pertama
 
-Pada 1440 x 900 dan 390 x 844, tombol pilih sertifikat terlihat tanpa menggulir.
+Pada 1440 x 900 dan 390 x 844, tempat menaruh sertifikat terlihat tanpa menggulir.
