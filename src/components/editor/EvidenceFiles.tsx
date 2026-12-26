@@ -3,10 +3,11 @@ import type { Entry } from '@/domain/types';
 import { storeFile } from '@/services/files';
 import { actions, notify } from '@/state/store';
 import { Icon } from '@/components/ui/icons';
-import { Button } from '@/components/ui/primitives';
+import { Suggestions } from './Suggestions';
 
-const kb = (n: number) => (n > 1_048_576 ? `${(n / 1_048_576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+const size = (n: number) => (n > 1_048_576 ? `${(n / 1_048_576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
+/** The proof that is attached behind the form, and what could be read from it. */
 export function EvidenceFiles({ entry }: { entry: Entry }) {
   const picker = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -26,44 +27,37 @@ export function EvidenceFiles({ entry }: { entry: Entry }) {
     setBusy(false);
   };
 
+  const empty = entry.files.length === 0;
   return (
-    <div className="flex flex-col gap-2">
-      <div
-        data-dropzone
-        onDragOver={(e) => {
-          e.preventDefault();
-          setOver(true);
-        }}
-        onDragLeave={() => setOver(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          setOver(false);
-          void add(Array.from(e.dataTransfer.files));
-        }}
-        className={`flex flex-wrap items-center justify-between gap-2 rounded-[3px] border-2 border-dashed px-3 py-2.5 transition-colors ${over ? 'border-navy bg-sun-soft' : 'border-line bg-sheet'}`}
-      >
-        <p className="text-[13px] text-muted">{busy ? 'Memproses berkas...' : 'Seret PDF atau gambar sertifikat ke sini'}</p>
-        <input ref={picker} type="file" accept="application/pdf,image/*" multiple hidden onChange={(e) => { void add(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
-        <Button icon="upload" onClick={() => picker.current?.click()}>
-          Pilih berkas
-        </Button>
-      </div>
-
-      {entry.files.length > 0 && (
-        <ul className="flex flex-col gap-1">
+    <section className="pad pad-proof">
+      <h3>Berkas bukti</h3>
+      <input ref={picker} type="file" accept="application/pdf,image/*" multiple hidden onChange={(e) => { void add(Array.from(e.target.files ?? [])); e.target.value = ''; }} />
+      {!empty && (
+        <ul className="mt-3">
           {entry.files.map((f) => (
-            <li key={f.id} className="flex items-center gap-2 rounded-[3px] border border-line-soft bg-sheet px-2.5 py-1.5 text-[13px]">
-              <Icon name="file" className="text-navy" />
-              <span className="min-w-0 flex-1 truncate">{f.name}</span>
-              <span className="font-mono text-[11px] text-muted">{f.kind === 'pdf' ? 'PDF' : 'GAMBAR'} · {kb(f.size)}</span>
-              <button type="button" aria-label={`Hapus ${f.name}`} className="rounded p-1 text-muted hover:bg-brick-soft hover:text-brick" onClick={() => void actions.detach(entry.id, f.id)}>
-                <Icon name="close" size={14} />
-              </button>
+            <li key={f.id} className="proof">
+              <Icon name="file" size={18} />
+              <span className="min-w-0 flex-1 truncate" title={f.name}>{f.name}</span>
+              <span className="tabular-nums">{size(f.size)}</span>
+              <button type="button" aria-label={`Hapus ${f.name}`} onClick={() => void actions.detach(entry.id, f.id)}><Icon name="close" size={16} /></button>
             </li>
           ))}
         </ul>
       )}
-    </div>
+      <button
+        type="button"
+        data-dropzone
+        data-proof
+        className={`drop ${over ? 'is-over' : ''}`}
+        onClick={() => picker.current?.click()}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setOver(false); void add(Array.from(e.dataTransfer.files)); }}
+      >
+        <Icon name="upload" size={20} />
+        <span>{busy ? 'Memproses berkas' : empty ? 'Lampirkan sertifikat. Ikut tercetak di belakang formulir.' : 'Tambah bukti lain'}</span>
+      </button>
+      <Suggestions entry={entry} />
+    </section>
   );
 }

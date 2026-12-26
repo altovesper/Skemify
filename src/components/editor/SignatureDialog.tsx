@@ -176,7 +176,7 @@ export function SignatureControl() {
       {sig ? (
         <img src={sig} alt="Tanda tangan tersimpan" className="h-10 max-w-32 rounded-[3px] border border-line bg-white px-1.5 object-contain" />
       ) : (
-        <span className="text-[13px] text-muted">Belum ada. Kolom tanda tangan dibiarkan kosong untuk diberi tanda tangan basah.</span>
+        <span className="text-[14.5px] text-muted">Kosong, untuk tanda tangan basah.</span>
       )}
       <Button icon="edit" onClick={() => setOpen(true)}>{sig ? 'Ganti' : 'Buat tanda tangan'}</Button>
       {sig && <Button variant="ghost" onClick={() => actions.updateProfile({ tandaTangan: '' })}>Hapus</Button>}

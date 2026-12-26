@@ -47,7 +47,7 @@
 
 @layer components {
   .label {
-    @apply text-[12px] font-semibold tracking-wide text-navy;
+    @apply text-[14px] font-semibold text-navy;
   }
   .input {
     @apply w-full rounded-[3px] border border-line bg-sheet px-2.5 py-2 text-[14px] text-ink placeholder:text-muted/60;
@@ -64,7 +64,7 @@
     border-color: var(--color-brick);
   }
   .btn {
-    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[3px] border border-transparent px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap select-none;
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[3px] border border-transparent px-3.5 py-2 text-[14.5px] font-semibold whitespace-nowrap select-none;
     transition: background-color 120ms, border-color 120ms, transform 80ms;
   }
   .btn:active:not(:disabled) {

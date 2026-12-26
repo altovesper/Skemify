@@ -4,12 +4,12 @@ import type { TextSuggestion } from '@/domain/guess';
 import type { Entry } from '@/domain/types';
 import { suggestionsForFile } from '@/services/intake';
 import { actions } from '@/state/store';
+import { Icon } from '@/components/ui/icons';
 
-/** Saran dari lapisan teks PDF bukti: klik untuk mengisi kolom. Tanpa OCR dan tanpa AI, hanya membaca teks yang sudah ada di PDF. */
+/** Saran dari lapisan teks PDF bukti: klik untuk mengisi kolom. Hanya membaca teks yang sudah ada di PDF, tanpa OCR. */
 export function Suggestions({ entry }: { entry: Entry }) {
   const pdf = entry.files.find((f) => f.kind === 'pdf');
   const [sug, setSug] = useState<TextSuggestion | null>(null);
-  const [showLines, setShowLines] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -42,42 +42,36 @@ export function Suggestions({ entry }: { entry: Entry }) {
   if (groups.length === 0 && sug.lines.length === 0) return null;
 
   return (
-    <div className="rounded-[3px] border border-line bg-sun-soft/60 p-3">
-      <p className="mb-2 flex items-center gap-2 text-[12px] font-bold tracking-wide text-[#7a5b00] uppercase">
-        Terbaca dari {pdf?.name}
-      </p>
-      <div className="flex flex-col gap-2">
+    <div className="read">
+      <h3>Terbaca di sertifikat</h3>
+      <dl>
         {groups.map((g) => (
-          <div key={g.title} className="flex flex-wrap items-center gap-1.5">
-            <span className="w-full text-[12px] text-muted sm:w-28 sm:shrink-0">{g.title}</span>
+          <div key={g.title}>
+            <dt>{g.title}</dt>
             {g.items.map((it) => (
-              <button key={it.key} type="button" className="chip" onClick={it.apply} title="Klik untuk mengisi" style={it.done ? { background: 'var(--color-leaf-soft)', borderColor: 'var(--color-leaf)' } : undefined}>
-                <span className="truncate">{it.text}</span>
-              </button>
+              <dd key={it.key}><button type="button" aria-pressed={it.done} onClick={it.apply}><span>{it.text}</span>{it.done && <Icon name="check" size={17} />}</button></dd>
             ))}
           </div>
         ))}
-        {groups.length === 0 && <p className="text-[13px] text-muted">Tidak ada tanggal atau penyelenggara yang dikenali. Pilih dari teks di bawah.</p>}
-        {sug.lines.length > 0 && (
-          <div>
-            <button type="button" className="text-[12.5px] font-semibold text-navy underline underline-offset-2" onClick={() => setShowLines((v) => !v)}>
-              {showLines ? 'Sembunyikan teks sertifikat' : 'Tampilkan semua teks sertifikat'}
-            </button>
-            {showLines && (
-              <ul className="scroll-thin mt-2 max-h-44 overflow-auto rounded-[3px] border border-line bg-sheet">
-                {sug.lines.map((l, i) => (
-                  <li key={`${i}-${l}`} className="flex items-center gap-2 border-b border-line-soft px-2 py-1 text-[12.5px] last:border-0">
-                    <span className="min-w-0 flex-1 truncate">{l}</span>
-                    <button type="button" className="chip" onClick={() => fill({ nama: l })}>Nama</button>
-                    <button type="button" className="chip" onClick={() => fill({ penyelenggara: l })}>Penyelenggara</button>
-                    <button type="button" className="chip" onClick={() => fill({ lokasi: l })}>Lokasi</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </div>
+      </dl>
+      {groups.length === 0 && <p className="mt-2 text-[14.5px]">Tanggal dan penyelenggaranya tidak dikenali. Pilih dari teksnya di bawah.</p>}
+      {sug.lines.length > 0 && (
+        <details className="mt-3 text-[14.5px]">
+          <summary className="cursor-pointer py-1.5 font-semibold underline underline-offset-3">Semua teks sertifikat</summary>
+          <ul className="scroll-thin mt-1 max-h-64 overflow-auto bg-white">
+            {sug.lines.map((l, i) => (
+              <li key={`${i}-${l}`} className="border-b border-line-soft px-3 py-2 last:border-0">
+                <p className="break-words">{l}</p>
+                <p className="mt-1 flex flex-wrap gap-x-4 [&_button]:min-h-7 [&_button]:cursor-pointer [&_button]:underline [&_button]:underline-offset-3">
+                  <button type="button" onClick={() => fill({ nama: l })}>Jadikan nama</button>
+                  <button type="button" onClick={() => fill({ penyelenggara: l })}>Penyelenggara</button>
+                  <button type="button" onClick={() => fill({ lokasi: l })}>Lokasi</button>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }

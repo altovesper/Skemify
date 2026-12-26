@@ -26,14 +26,14 @@ function ProgressPill({ className = '' }: { className?: string }) {
       type="button"
       onClick={() => actions.setView('progress')}
       title="Lihat progres SKEM"
-      className={`group flex items-center gap-2.5 rounded-[3px] border border-sheet/20 bg-white/5 px-2.5 py-1.5 text-left transition-colors hover:bg-white/10 sm:gap-3 sm:px-3 ${className}`}
+      className={`group items-center gap-2.5 rounded-[3px] border border-sheet/20 bg-white/5 px-2.5 py-1.5 text-left transition-colors hover:bg-white/10 sm:gap-3 sm:px-3 hidden sm:flex ${className}`}
     >
       <span className="hidden text-[12px] leading-tight text-sheet/75 sm:block">
         Progres
         <br />
         SKEM
       </span>
-      <span className="relative block h-2.5 w-16 overflow-hidden rounded-[2px] border border-sheet/30 bg-black/25 min-[420px]:w-24 sm:w-40">
+      <span className="relative block h-2.5 w-24 overflow-hidden rounded-[2px] border border-sheet/30 bg-black/25 xl:w-40">
         <span className="absolute inset-y-0 left-0 bg-sun transition-[width] duration-500" style={{ width: `${pct}%` }} />
         <span className="absolute inset-y-0 left-0 bg-leaf transition-[width] duration-500" style={{ width: `${pctSah}%` }} />
       </span>
@@ -66,7 +66,7 @@ function DataMenu({ className = '' }: { className?: string }) {
   return (
     <details ref={ref} className={`relative ${className}`}>
       <summary className="btn list-none border-sheet/30 text-sheet hover:bg-white/10 [&::-webkit-details-marker]:hidden">
-        <Icon name="archive" size={15} /> <span className="hidden sm:inline">Data</span>
+        <Icon name="archive" size={15} /> Data
       </summary>
       <div className="absolute right-0 z-30 mt-2 flex w-64 flex-col gap-1 rounded-[4px] border border-line bg-sheet p-2 text-ink shadow-[0_14px_30px_-14px_rgba(5,6,30,0.7)]">
         <input ref={restore} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void restoreFrom(f); e.target.value = ''; }} />
@@ -77,7 +77,7 @@ function DataMenu({ className = '' }: { className?: string }) {
         <a className="btn btn-ghost justify-start" href={LINK.daftar} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Pengajuan</a>
         <a className="btn btn-ghost justify-start" href={LINK.monitor} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Sistem Monitoring</a>
         <a className="btn btn-ghost justify-start" href={LINK.pedoman} target="_blank" rel="noreferrer"><Icon name="link" size={15} /> Pedoman SKEM</a>
-        <p className="px-2 pt-1 text-[11.5px] leading-snug text-muted">Data tersimpan hanya di browser ini. Cadangkan sebelum ganti perangkat atau menghapus data browser.</p>
+        <p className="px-2 pt-1 text-[13.5px] leading-snug text-muted">Data tersimpan hanya di browser ini. Cadangkan sebelum ganti perangkat atau menghapus data browser.</p>
       </div>
     </details>
   );
@@ -95,11 +95,11 @@ export function Header({ wide = false }: { wide?: boolean }) {
             <span className="block font-display text-[25px] font-extrabold tracking-tight">
               {BRAND.name}
             </span>
-            <span className="mt-1 hidden text-[12px] text-sheet/70 sm:block">{BRAND.slogan}</span>
+            <span className="mt-1 hidden text-[13px] text-sheet/75 xl:block">{BRAND.slogan}</span>
           </span>
         </button>
 
-        <nav aria-label="Halaman" className="order-3 flex gap-1 rounded-[3px] bg-black/25 p-1 sm:order-2">
+        <nav aria-label="Halaman" className="order-3 flex w-full gap-1 rounded-[3px] bg-black/25 p-1 sm:order-2 sm:w-auto">
           {TABS.map((t) => {
             const active = view === t.view;
             return (
@@ -110,10 +110,10 @@ export function Header({ wide = false }: { wide?: boolean }) {
                 aria-label={t.label}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => actions.setView(t.view)}
-                className={`flex items-center gap-2 rounded-[2px] px-2.5 py-1.5 text-[13.5px] sm:px-3 font-semibold transition-colors ${active ? 'bg-sun text-ink' : 'text-sheet/80 hover:bg-white/10 hover:text-white'}`}
+                className={`flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[2px] px-2.5 py-1.5 text-[15px] sm:px-3 font-semibold transition-colors ${active ? 'bg-sun text-ink' : 'text-sheet/80 hover:bg-white/10 hover:text-white'}`}
               >
                 <Icon name={t.icon} size={16} />
-                <span className="hidden sm:inline">{t.label}</span>
+                <span className="whitespace-nowrap">{t.label}</span>
               </button>
             );
           })}

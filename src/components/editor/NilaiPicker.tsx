@@ -42,7 +42,6 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
   const pOpts = a && (entry.tingkat || tOpts.length === 1) ? peranOptions(a, entry.tingkat ?? tOpts[0] ?? '') : [];
   const showTingkat = a && a.tingkatLabel !== '' && tOpts.length > 0 && tOpts[0] !== '';
   const showPeran = a && a.peranLabel !== '' && pOpts.length > 0 && pOpts[0] !== '';
-  const value = a ? nilaiOf(a.id, entry.tingkat ?? '', entry.peran ?? '') : null;
 
   const apply = (patch: Partial<Choice>) => {
     const next = normalize({ aktivitasId: entry.aktivitasId ?? '', tingkat: entry.tingkat ?? '', peran: entry.peran ?? '', ...patch });
@@ -58,20 +57,8 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
   };
 
   return (
-    <div className="rounded-[3px] border border-ink bg-sheet p-3.5 sm:col-span-2">
-      <div className="mb-2.5 flex items-start justify-between gap-3">
-        <div>
-          <p className="font-display text-[15.5px] font-bold">Hitung nilai dari tabel pedoman</p>
-          <p className="text-[12.5px] text-muted">Pilih sesuai sertifikat. Nilai kredit terisi otomatis.</p>
-        </div>
-        <div className={`shrink-0 rounded-[3px] border-2 px-3 py-1.5 text-center ${value != null ? (entry.tingkat === INTERNASIONAL ? 'border-ink bg-sun' : 'border-ink bg-sun-soft') : 'border-line bg-white'}`}>
-          <p className="font-mono text-[10px] tracking-wider text-muted uppercase">Nilai</p>
-          <p className="font-mono text-[20px] leading-none font-medium">{value != null ? fmtKredit(value) : '–'}</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label="Jenis kegiatan" htmlFor="n-aktivitas" className="sm:col-span-2">
+    <>
+        <Field label="Jenis kegiatan" htmlFor="n-aktivitas" >
           <select id="n-aktivitas" className="input" value={entry.aktivitasId ?? ''} onChange={(e) => apply({ aktivitasId: e.target.value })}>
             <option value="">Pilih jenis kegiatan...</option>
             {aktivitas.map((x) => (
@@ -108,12 +95,11 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
             </select>
           </Field>
         )}
-      </div>
 
       {a && showTingkat && a.tingkatLabel === 'Tingkat' && (
-        <details className="mt-3 text-[12.5px]">
-          <summary className="cursor-pointer font-semibold text-navy">Cara menentukan tingkat</summary>
-          <ul className="mt-1.5 flex flex-col gap-1 text-muted">
+        <details className="text-[14.5px] leading-normal">
+          <summary className="cursor-pointer font-semibold underline underline-offset-3">Cara menentukan tingkat</summary>
+          <ul className="mt-1.5 flex flex-col gap-1.5">
             {TINGKAT_DEFINISI.map((t) => (
               <li key={t.tingkat}>
                 <strong className="text-ink">{t.tingkat}:</strong> {t.aturan}
@@ -124,8 +110,8 @@ export function NilaiPicker({ entry, bidang }: { entry: Entry; bidang: Bidang })
         </details>
       )}
       {a && entry.tingkat !== INTERNASIONAL && a.opsi.some((o) => o.nilai === NILAI_TERTINGGI) && (
-        <p className="mt-2 text-[12px] text-muted">Tingkat Internasional bernilai paling tinggi, hingga {fmtKredit(NILAI_TERTINGGI)} untuk kegiatan ini.</p>
+        <p className="text-[14.5px] leading-normal">Tingkat Internasional bernilai paling tinggi, hingga {fmtKredit(NILAI_TERTINGGI)} untuk kegiatan ini.</p>
       )}
-    </div>
+    </>
   );
 }

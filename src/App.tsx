@@ -1,24 +1,24 @@
 import { useState, type ReactNode } from 'react';
-import { EntryEditor } from '@/components/editor/EntryEditor';
-import { Picker } from '@/components/editor/Picker';
+import { EntryEditor, EntrySide } from '@/components/editor/EntryEditor';
+import { Start } from '@/components/editor/Start';
 import { GuideView } from '@/components/guide/GuideView';
 import { Landing } from '@/components/home/Landing';
 import { Header } from '@/components/layout/Header';
 import { DropOverlay, Toast } from '@/components/layout/Overlays';
 import { ScriptaPromo } from '@/components/layout/ScriptaPromo';
 import { Sidebar } from '@/components/layout/Sidebar';
-import { Preview } from '@/components/preview/Preview';
 import { ProgressView } from '@/components/progress/ProgressView';
 import { useGlobalDrop } from '@/hooks/hooks';
 import { importFiles } from '@/state/commands';
 import { useStore } from '@/state/store';
 
-type Pane = 'list' | 'edit' | 'preview';
+type Pane = 'list' | 'edit' | 'side' | 'pdf';
 
 const PANES: Array<[Pane, string]> = [
   ['list', 'Daftar'],
   ['edit', 'Isi'],
-  ['preview', 'Pratinjau'],
+  ['side', 'Bukti'],
+  ['pdf', 'PDF'],
 ];
 
 function Page({ children }: { children: ReactNode }) {
@@ -28,7 +28,6 @@ function Page({ children }: { children: ReactNode }) {
 export default function App() {
   const entries = useStore((s) => s.entries);
   const selectedId = useStore((s) => s.selectedId);
-  const profile = useStore((s) => s.profile);
   const view = useStore((s) => s.view);
   const [pane, setPane] = useState<Pane>('edit');
   const drop = useGlobalDrop((files) => {
@@ -37,7 +36,6 @@ export default function App() {
   });
 
   const entry = entries.find((e) => e.id === selectedId) ?? null;
-  const show = (p: Pane) => (pane === p ? 'flex' : 'hidden lg:flex');
   const landing = view === 'form' && entries.length === 0;
   const workspace = view === 'form' && !landing;
 
@@ -48,26 +46,20 @@ export default function App() {
       {view === 'guide' && <Page><GuideView /></Page>}
       {landing && <Page><Landing /></Page>}
       {workspace && (
-        <main className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[300px_minmax(420px,540px)_minmax(0,1fr)]">
-          <div className={`${show('list')} min-h-0 flex-col`}>
-            <Sidebar onOpen={() => setPane('edit')} />
-          </div>
-          <section className={`${show('edit')} scroll-thin min-h-0 flex-col overflow-auto bg-paper px-5 pt-5`} aria-label="Isi formulir">
-            {entry ? <EntryEditor key={entry.id} entry={entry} /> : <Picker />}
+        <main className={`work desk-ground ${entry ? '' : 'is-adding'}`}>
+          <div className={pane === 'list' ? 'is-on' : ''}><Sidebar onOpen={() => setPane('edit')} /></div>
+          <section className={`mid ${pane === 'edit' || pane === 'pdf' ? 'is-on' : ''}`} aria-label="Isi formulir">
+            {entry
+              ? <EntryEditor key={entry.id} entry={entry} pdf={pane === 'pdf'} onPdf={(v) => setPane(v ? 'pdf' : 'edit')} onProof={() => setPane('side')} />
+              : <div className="mid-scroll scroll-thin"><Start><h2>Tambah kegiatan</h2></Start></div>}
           </section>
-          <section className={`${show('preview')} min-h-0 flex-col border-l border-line`} aria-label="Pratinjau">
-            <Preview profile={profile} entry={entry} />
-          </section>
+          {entry && <section className={`side scroll-thin ${pane === 'side' ? 'is-on' : ''}`} aria-label="Bukti dan nilai"><EntrySide key={entry.id} entry={entry} /></section>}
         </main>
       )}
 
       {workspace && (
-        <nav className="flex border-t-2 border-ink bg-sheet lg:hidden" aria-label="Panel">
-          {PANES.map(([p, label]) => (
-            <button key={p} type="button" aria-current={pane === p ? 'page' : undefined} onClick={() => setPane(p)} className={`flex-1 py-2.5 text-[13px] font-semibold ${pane === p ? 'bg-sun text-ink' : 'text-muted'}`}>
-              {label}
-            </button>
-          ))}
+        <nav className="pane-nav" aria-label="Panel">
+          {(entry ? PANES : PANES.slice(0, 2)).map(([p, label]) => <button key={p} type="button" aria-current={pane === p ? 'page' : undefined} onClick={() => setPane(p)}>{label}</button>)}
         </nav>
       )}
 

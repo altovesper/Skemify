@@ -31,7 +31,7 @@ export function Field({ label, htmlFor, hint, className = '', children }: FieldP
         {label}
       </label>
       {children}
-      {hint && <p className="text-[12px] leading-snug text-muted">{hint}</p>}
+      {hint && <p className="text-[13.5px] leading-snug">{hint}</p>}
     </div>
   );
 }
