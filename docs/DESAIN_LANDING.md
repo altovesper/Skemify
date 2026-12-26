@@ -30,7 +30,7 @@ Mahasiswa menyerahkan berkas di loket kampus memakai **stopmap** berwarna. Skemi
 
 | Lapisan | Wujud |
 |---|---|
-| Logo | Huruf S yang ditulis di atas sertifikat dan map |
+| Logo | Sertifikat dan map yang bertemu membentuk huruf S |
 | Layar pertama | Map hijau besar. Sertifikat masuk dari atas, identitas ditulis di labelnya |
 | Kegiatan | Satu map per kegiatan, warnanya menurut kategori, isinya benda dari kegiatan itu |
 | Progres | Tumpukan map di samping penggaris. Tebal map sama dengan nilainya, toga ada di garis 3,0 |
