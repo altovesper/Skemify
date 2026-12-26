@@ -278,6 +278,7 @@ const TINGKAT_KATA: Array<[RegExp, string]> = [
   [/\b(international|internasional|asean|global|worldwide)\b/i, INTERNASIONAL],
   [/\b(nasional|national|se-?indonesia|seluruh indonesia)\b/i, NASIONAL],
   [/\b(regional|provinsi|jawa timur|se-?jatim|se-?jawa)\b/i, REGIONAL],
+  [/\btingkat kampus\b/i, KAMPUS_LEVEL],
 ];
 
 const PERAN_KATA: Array<[RegExp, string]> = [

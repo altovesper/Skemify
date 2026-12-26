@@ -126,6 +126,10 @@ describe('tabel nilai Komponen 3 (pedoman)', () => {
   it('mawapres tidak punya tingkat internasional', () => {
     expect(tingkatOptions(getAktivitas('pen-mawapres')!)).not.toContain('Internasional');
   });
+  it('membaca tingkat kampus dari sertifikat', () => {
+    const g = guessPilihan('Sertifikat diberikan sebagai Peserta Daring tingkat kampus pada Webinar Keamanan Siber', 'penalaran');
+    expect(g).toEqual({ aktivitasId: 'pen-seminar', tingkat: 'Kampus', peran: 'Peserta Daring' });
+  });
   it('setiap kombinasi tingkat dan peran unik', () => {
     for (const a of AKTIVITAS) {
       const keys = a.opsi.map((o) => `${o.tingkat}|${o.peran}`);
